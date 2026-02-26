@@ -1,298 +1,403 @@
 <!DOCTYPE html>
-<html lang="hr">
+<html lang="sr-Latn">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>EMS – Evidencija kompresora</title>
+<title>EMS – Evidencija opreme</title>
 <style>
-* { margin:0; padding:0; box-sizing:border-box; }
-
-:root {
-  --bg: #f4f5f7;
-  --white: #ffffff;
-  --border: #e2e4e9;
-  --border-dark: #c8ccd5;
-  --text: #1a1d23;
-  --text-sec: #6b7280;
-  --text-dim: #9ca3af;
-  --accent: #2563eb;
-  --accent-light: #eff6ff;
-  --accent-dark: #1d4ed8;
-  --green: #16a34a;
-  --green-bg: #f0fdf4;
-  --yellow: #d97706;
-  --yellow-bg: #fffbeb;
-  --red: #dc2626;
-  --red-bg: #fef2f2;
-  --orange: #ea580c;
-  --orange-bg: #fff7ed;
-  --sidebar-w: 220px;
-  --radius: 8px;
-  --shadow: 0 1px 3px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.04);
-  --shadow-lg: 0 8px 24px rgba(0,0,0,.12);
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#f0f2f5;--white:#fff;--border:#e2e4e9;--border2:#c8ccd5;
+  --text:#1a1d23;--sec:#6b7280;--dim:#9ca3af;
+  --acc:#2563eb;--acc-l:#eff6ff;--acc-d:#1d4ed8;
+  --green:#16a34a;--green-bg:#f0fdf4;
+  --yellow:#d97706;--yellow-bg:#fffbeb;
+  --red:#dc2626;--red-bg:#fef2f2;
+  --orange:#ea580c;--orange-bg:#fff7ed;
+  --sidebar:220px;--r:6px;
+  --sh:0 1px 3px rgba(0,0,0,.08),0 1px 2px rgba(0,0,0,.04);
+  --sh-lg:0 8px 32px rgba(0,0,0,.14);
 }
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);height:100vh;overflow:hidden;font-size:13px;}
+a{color:var(--acc);text-decoration:none;}
+button{font-family:inherit;cursor:pointer;}
 
-body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background:var(--bg); color:var(--text); height:100vh; display:flex; flex-direction:column; overflow:hidden; font-size:13px; }
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:5px;height:5px;}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px;}
+::-webkit-scrollbar-track{background:transparent;}
 
-/* ─── TOPBAR ─── */
-.topbar { height:48px; background:var(--white); border-bottom:1px solid var(--border); display:flex; align-items:center; padding:0 18px; gap:12px; flex-shrink:0; box-shadow:var(--shadow); z-index:10; }
-.logo { font-weight:700; font-size:14px; color:var(--accent); letter-spacing:-.3px; }
-.logo span { color:var(--text); font-weight:400; }
-.topbar-sep { width:1px; height:18px; background:var(--border); }
-.topbar-title { font-size:12px; color:var(--text-sec); }
-.topbar-actions { margin-left:auto; display:flex; gap:8px; align-items:center; }
-.topbar-btn { height:28px; padding:0 12px; border:1px solid var(--border); background:var(--white); color:var(--text-sec); border-radius:6px; font-size:12px; cursor:pointer; transition:.15s; font-family:inherit; }
-.topbar-btn:hover { border-color:var(--border-dark); color:var(--text); }
-.topbar-btn.primary { background:var(--accent); border-color:var(--accent); color:#fff; font-weight:500; }
-.topbar-btn.primary:hover { background:var(--accent-dark); }
+/* ── LOGIN ── */
+#loginPage{position:fixed;inset:0;background:linear-gradient(135deg,#1e3a5f 0%,#2563eb 100%);display:flex;align-items:center;justify-content:center;z-index:9999;}
+.login-box{background:var(--white);border-radius:12px;padding:40px;width:380px;box-shadow:var(--sh-lg);}
+.login-logo{text-align:center;margin-bottom:28px;}
+.login-logo h1{font-size:22px;font-weight:800;color:var(--acc);letter-spacing:-.5px;}
+.login-logo p{font-size:12px;color:var(--sec);margin-top:4px;}
+.login-field{margin-bottom:14px;}
+.login-field label{display:block;font-size:11px;font-weight:600;color:var(--sec);text-transform:uppercase;letter-spacing:.05em;margin-bottom:5px;}
+.login-field input{width:100%;border:1px solid var(--border);border-radius:var(--r);padding:10px 12px;font-size:13px;color:var(--text);outline:none;transition:.15s;font-family:inherit;}
+.login-field input:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(37,99,235,.1);}
+.login-btn{width:100%;height:40px;background:var(--acc);color:#fff;border:none;border-radius:var(--r);font-size:14px;font-weight:600;margin-top:8px;transition:.15s;}
+.login-btn:hover{background:var(--acc-d);}
+.login-error{background:var(--red-bg);border:1px solid var(--red);color:var(--red);padding:8px 12px;border-radius:var(--r);font-size:12px;margin-bottom:12px;display:none;}
+.login-hints{margin-top:16px;padding-top:16px;border-top:1px solid var(--border);}
+.login-hints p{font-size:11px;color:var(--dim);text-align:center;margin-bottom:6px;}
+.hint-grid{display:grid;grid-template-columns:1fr 1fr;gap:4px;}
+.hint-item{background:var(--bg);border-radius:4px;padding:5px 8px;font-size:10px;color:var(--sec);}
+.hint-item strong{color:var(--text);}
 
-/* ─── LAYOUT ─── */
-.main { display:flex; flex:1; overflow:hidden; }
+/* ── APP SHELL ── */
+#app{display:none;flex-direction:column;height:100vh;}
 
-/* ─── SIDEBAR ─── */
-.sidebar { width:var(--sidebar-w); background:var(--white); border-right:1px solid var(--border); display:flex; flex-direction:column; flex-shrink:0; overflow-y:auto; }
-.sidebar-header { padding:14px 14px 8px; font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--text-dim); border-bottom:1px solid var(--border); }
-.sidebar-search { padding:8px 10px; border-bottom:1px solid var(--border); }
-.sidebar-search input { width:100%; border:1px solid var(--border); border-radius:6px; padding:5px 9px; font-size:12px; color:var(--text); outline:none; font-family:inherit; background:var(--bg); }
-.sidebar-search input:focus { border-color:var(--accent); background:var(--white); }
-.nav-item { display:flex; align-items:center; justify-content:space-between; padding:8px 14px; cursor:pointer; border-left:3px solid transparent; transition:.1s; }
-.nav-item:hover { background:var(--bg); }
-.nav-item.active { background:var(--accent-light); border-left-color:var(--accent); }
-.nav-item .nav-name { font-size:13px; color:var(--text); font-weight:500; }
-.nav-item .nav-sub { font-size:11px; color:var(--text-dim); }
-.nav-item.active .nav-name { color:var(--accent); }
-.nav-item .nav-badge { font-size:11px; background:var(--border); color:var(--text-sec); padding:1px 6px; border-radius:10px; font-weight:600; }
-.nav-item.active .nav-badge { background:var(--accent); color:#fff; }
-.sidebar-footer { padding:12px 14px; border-top:1px solid var(--border); margin-top:auto; }
-.add-eq-btn { width:100%; height:32px; background:var(--accent); color:#fff; border:none; border-radius:6px; font-size:12px; font-weight:600; cursor:pointer; font-family:inherit; transition:.15s; }
-.add-eq-btn:hover { background:var(--accent-dark); }
+/* ── TOPBAR ── */
+.topbar{height:48px;background:var(--white);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 16px;gap:14px;flex-shrink:0;box-shadow:var(--sh);z-index:100;}
+.topbar-brand{display:flex;flex-direction:column;line-height:1.1;}
+.topbar-brand .name{font-size:13px;font-weight:800;color:var(--acc);letter-spacing:-.3px;}
+.topbar-brand .ver{font-size:10px;color:var(--dim);}
+.topbar-sep{width:1px;height:20px;background:var(--border);}
+.topbar-right{margin-left:auto;display:flex;align-items:center;gap:10px;}
+.topbar-user{display:flex;align-items:center;gap:8px;}
+.user-avatar{width:28px;height:28px;border-radius:50%;background:var(--acc-l);color:var(--acc);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;}
+.user-info{display:flex;flex-direction:column;line-height:1.2;}
+.user-name{font-size:12px;font-weight:600;color:var(--text);}
+.user-role{font-size:10px;color:var(--sec);}
+.tb-btn{height:28px;padding:0 12px;border:1px solid var(--border);background:var(--white);color:var(--sec);border-radius:var(--r);font-size:11px;font-weight:500;transition:.15s;}
+.tb-btn:hover{border-color:var(--border2);color:var(--text);}
+.tb-btn.accent{background:var(--acc);border-color:var(--acc);color:#fff;}
+.tb-btn.accent:hover{background:var(--acc-d);}
+.tb-btn.danger{color:var(--red);border-color:transparent;}
+.tb-btn.danger:hover{border-color:var(--red);background:var(--red-bg);}
 
-/* ─── CONTENT ─── */
-.content { flex:1; display:flex; flex-direction:column; overflow:hidden; }
-.content-header { height:44px; background:var(--white); border-bottom:1px solid var(--border); display:flex; align-items:center; padding:0 18px; gap:16px; flex-shrink:0; }
-.breadcrumb { display:flex; align-items:center; gap:6px; font-size:12px; color:var(--text-sec); }
-.breadcrumb .bc-sep { color:var(--text-dim); }
-.breadcrumb .bc-active { color:var(--text); font-weight:500; }
+/* ── MAIN LAYOUT ── */
+.main{display:flex;flex:1;overflow:hidden;}
 
-/* ─── EMPTY STATE ─── */
-.empty-state { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; color:var(--text-dim); }
-.empty-state .big-icon { font-size:48px; opacity:.4; }
-.empty-state p { font-size:14px; }
+/* ── SIDEBAR ── */
+.sidebar{width:var(--sidebar);background:var(--white);border-right:1px solid var(--border);display:flex;flex-direction:column;flex-shrink:0;}
+.sb-head{padding:10px 12px 8px;border-bottom:1px solid var(--border);}
+.sb-head h3{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--dim);}
+.sb-search{padding:8px 10px;border-bottom:1px solid var(--border);}
+.sb-search input{width:100%;background:var(--bg);border:1px solid var(--border);border-radius:var(--r);padding:5px 8px;font-size:11px;color:var(--text);outline:none;font-family:inherit;}
+.sb-search input:focus{border-color:var(--acc);}
+.sb-body{overflow-y:auto;flex:1;}
+.type-group{}
+.type-hdr{display:flex;align-items:center;justify-content:space-between;padding:7px 12px;cursor:pointer;border-left:2px solid transparent;transition:.1s;user-select:none;}
+.type-hdr:hover{background:var(--bg);}
+.type-hdr.has-active{border-left-color:var(--acc);}
+.type-hdr-left{display:flex;align-items:center;gap:6px;}
+.type-arrow{font-size:9px;color:var(--dim);transition:transform .2s;width:10px;}
+.type-arrow.open{transform:rotate(90deg);}
+.type-name{font-size:11px;font-weight:600;color:var(--sec);}
+.type-badge{font-size:10px;background:var(--border);color:var(--dim);padding:1px 5px;border-radius:8px;font-weight:600;}
+.type-items{display:none;}
+.type-items.open{display:block;}
+.eq-item{display:flex;align-items:center;justify-content:space-between;padding:6px 12px 6px 22px;cursor:pointer;border-left:2px solid transparent;transition:.1s;}
+.eq-item:hover{background:var(--bg);}
+.eq-item.active{background:var(--acc-l);border-left-color:var(--acc);}
+.eq-item-name{font-size:11px;color:var(--text);font-weight:500;line-height:1.3;}
+.eq-item.active .eq-item-name{color:var(--acc);}
+.eq-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;}
+.dot-ok{background:var(--green);}
+.dot-warn{background:var(--yellow);}
+.dot-bad{background:var(--red);}
+.dot-off{background:var(--dim);}
 
-/* ─── CARD VIEW ─── */
-.card-view { flex:1; display:flex; flex-direction:column; overflow:hidden; }
+/* ── CONTENT ── */
+.content{flex:1;display:flex;flex-direction:column;overflow:hidden;}
 
-/* ─── TOP 3 CARDS ─── */
-.top-cards { display:grid; grid-template-columns:1fr 1fr 1fr; gap:0; border-bottom:1px solid var(--border); flex-shrink:0; }
-.card { background:var(--white); padding:16px; border-right:1px solid var(--border); }
-.card:last-child { border-right:none; }
-.card-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; }
-.card-title { font-size:11px; font-weight:700; letter-spacing:.07em; text-transform:uppercase; color:var(--text-dim); }
-.status-badge { font-size:11px; font-weight:700; padding:2px 8px; border-radius:4px; }
-.status-active { background:var(--green-bg); color:var(--green); }
-.status-warning { background:var(--yellow-bg); color:var(--yellow); }
-.status-error { background:var(--red-bg); color:var(--red); }
+/* ── BREADCRUMB BAR ── */
+.bc-bar{height:42px;background:var(--white);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 16px;gap:0;flex-shrink:0;}
+.bc{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--sec);}
+.bc .sep{color:var(--dim);}
+.bc .cur{color:var(--text);font-weight:600;}
+.bc-actions{margin-left:auto;display:flex;gap:6px;}
 
-/* Info table */
-.info-tbl { width:100%; border-collapse:collapse; }
-.info-tbl tr { border-bottom:1px solid var(--border); }
-.info-tbl tr:last-child { border-bottom:none; }
-.info-tbl td { padding:4px 0; font-size:12px; vertical-align:top; }
-.info-tbl td:first-child { color:var(--text-sec); width:45%; padding-right:8px; }
-.info-tbl td:last-child { font-weight:500; }
-.edit-btn { margin-top:12px; width:100%; height:32px; background:var(--accent); color:#fff; border:none; border-radius:6px; font-size:12px; font-weight:600; cursor:pointer; font-family:inherit; transition:.15s; }
-.edit-btn:hover { background:var(--accent-dark); }
+/* ── DASHBOARD VIEW ── */
+.dash-view{flex:1;display:flex;flex-direction:column;overflow:hidden;}
 
-/* Counter table */
-.data-tbl { width:100%; border-collapse:collapse; }
-.data-tbl th { text-align:left; padding:5px 6px; font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--text-dim); border-bottom:2px solid var(--border); }
-.data-tbl td { padding:7px 6px; font-size:12px; border-bottom:1px solid var(--border); vertical-align:middle; }
-.data-tbl tr:last-child td { border-bottom:none; }
-.data-tbl tr:hover td { background:var(--bg); }
-.val-num { font-weight:700; font-size:13px; letter-spacing:-.3px; }
-.upd-btn { height:24px; padding:0 10px; border:1px solid var(--border); background:var(--white); color:var(--text-sec); font-size:11px; border-radius:5px; cursor:pointer; transition:.15s; font-family:inherit; white-space:nowrap; }
-.upd-btn:hover { border-color:var(--accent); color:var(--accent); background:var(--accent-light); }
+/* Filters bar */
+.filters-bar{padding:10px 16px;background:var(--white);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;flex-shrink:0;}
+.filter-label{font-size:11px;font-weight:600;color:var(--sec);}
+.filter-sel{height:28px;padding:0 8px;border:1px solid var(--border);border-radius:var(--r);background:var(--white);color:var(--text);font-size:11px;font-family:inherit;outline:none;cursor:pointer;}
+.filter-sel:focus{border-color:var(--acc);}
+.filter-reset{height:28px;padding:0 10px;border:1px solid var(--border);background:var(--white);color:var(--sec);border-radius:var(--r);font-size:11px;font-family:inherit;}
+.filter-reset:hover{border-color:var(--border2);color:var(--text);}
 
-/* Control ops */
-.ctrl-name { font-size:12px; color:var(--text); }
-.ctrl-interval { font-size:11px; color:var(--text-dim); white-space:nowrap; }
-.ctrl-next { font-size:12px; font-weight:600; }
-.ctrl-next.ok { color:var(--green); }
-.ctrl-next.warning { color:var(--yellow); }
-.ctrl-next.overdue { color:var(--red); }
-.ctrl-next.none { color:var(--text-dim); }
-.row-overdue td { background:rgba(220,38,38,.04) !important; }
-.row-warning td { background:rgba(217,119,6,.04) !important; }
+/* Dashboard cards */
+.dash-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:12px 16px;flex-shrink:0;}
+.dash-card{background:var(--white);border-radius:var(--r);padding:14px;box-shadow:var(--sh);border:1px solid var(--border);}
+.dc-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--dim);margin-bottom:8px;}
+.dc-num{font-size:28px;font-weight:800;color:var(--text);line-height:1;}
+.dc-sub{font-size:11px;color:var(--sec);margin-top:4px;}
+.dc-bar{height:8px;border-radius:4px;background:var(--border);overflow:hidden;margin-top:10px;display:flex;}
+.dc-bar-seg{height:100%;transition:width .4s ease;}
+.dc-legend{display:flex;gap:10px;margin-top:8px;}
+.dc-leg-item{display:flex;align-items:center;gap:4px;font-size:10px;color:var(--sec);}
+.dc-leg-dot{width:8px;height:8px;border-radius:2px;}
+.dc-status{display:flex;gap:12px;margin-top:8px;}
+.dc-s-item{display:flex;flex-direction:column;align-items:center;}
+.dc-s-num{font-size:22px;font-weight:800;line-height:1;}
+.dc-s-lbl{font-size:10px;color:var(--sec);}
 
-/* ─── ACTION ROW ─── */
-.action-row { height:40px; background:var(--bg); border-bottom:1px solid var(--border); display:flex; align-items:center; padding:0 14px; gap:8px; flex-shrink:0; }
-.act-btn { height:26px; padding:0 12px; border:1px solid var(--border); background:var(--white); color:var(--text-sec); font-size:11px; border-radius:5px; cursor:pointer; transition:.15s; font-family:inherit; font-weight:500; }
-.act-btn:hover { border-color:var(--border-dark); color:var(--text); }
-.act-btn.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
-.act-btn.primary:hover { background:var(--accent-dark); }
-.spacer { flex:1; }
+/* Equipment list */
+.eq-list-wrap{flex:1;overflow-y:auto;padding:0 16px 16px;}
+.loc-group{margin-top:12px;}
+.loc-header{display:flex;align-items:center;gap:8px;padding:8px 0;margin-bottom:4px;border-bottom:2px solid var(--border);}
+.loc-icon{font-size:12px;}
+.loc-name{font-size:12px;font-weight:700;color:var(--text);}
+.loc-count{font-size:10px;color:var(--sec);background:var(--border);padding:1px 6px;border-radius:8px;}
+.eq-table{width:100%;border-collapse:collapse;background:var(--white);border-radius:var(--r);overflow:hidden;box-shadow:var(--sh);border:1px solid var(--border);}
+.eq-table th{text-align:left;padding:7px 12px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--dim);background:var(--bg);border-bottom:1px solid var(--border);}
+.eq-table td{padding:9px 12px;border-bottom:1px solid rgba(226,228,233,.7);font-size:12px;vertical-align:middle;}
+.eq-table tbody tr:last-child td{border-bottom:none;}
+.eq-table tbody tr:hover td{background:var(--acc-l);cursor:pointer;}
+.eq-name{font-weight:600;color:var(--text);}
+.eq-mfr{font-size:11px;color:var(--sec);}
+.eq-type-tag{display:inline-block;padding:2px 7px;border-radius:3px;font-size:10px;font-weight:600;background:var(--bg);color:var(--sec);white-space:nowrap;}
 
-/* ─── LOWER AREA ─── */
-.lower-area { flex:1; display:grid; grid-template-columns:1fr 1fr; overflow:hidden; gap:0; background:var(--border); }
-.pane { background:var(--white); display:flex; flex-direction:column; overflow:hidden; }
-.pane:first-child { border-right:1px solid var(--border); }
-.pane-hdr { height:38px; background:var(--bg); border-bottom:1px solid var(--border); display:flex; align-items:center; padding:0 14px; gap:8px; flex-shrink:0; }
-.pane-title { font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.07em; color:var(--text-dim); }
-.pane-body { flex:1; overflow:auto; }
+/* Status pills */
+.pill{display:inline-block;padding:2px 8px;border-radius:10px;font-size:10px;font-weight:700;white-space:nowrap;}
+.pill-ok{background:var(--green-bg);color:var(--green);}
+.pill-warn{background:var(--yellow-bg);color:var(--yellow);}
+.pill-bad{background:var(--red-bg);color:var(--red);}
+.pill-off{background:var(--border);color:var(--sec);}
+.pill-open{background:var(--acc-l);color:var(--acc);}
+.pill-inprog{background:var(--orange-bg);color:var(--orange);}
+.pill-closed{background:var(--green-bg);color:var(--green);}
 
-/* Log / Service tables */
-.list-tbl { width:100%; border-collapse:collapse; font-size:12px; }
-.list-tbl th { position:sticky; top:0; z-index:1; text-align:left; padding:6px 10px; font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--text-dim); background:var(--bg); border-bottom:1px solid var(--border); white-space:nowrap; }
-.list-tbl td { padding:7px 10px; border-bottom:1px solid rgba(226,228,233,.7); vertical-align:middle; }
-.list-tbl tbody tr:hover td { background:var(--bg); }
-.ts { font-size:11px; color:var(--text-sec); white-space:nowrap; }
-.type-tag { display:inline-block; padding:1px 7px; border-radius:4px; font-size:10px; font-weight:700; white-space:nowrap; }
-.tag-ctrl { background:#eff6ff; color:var(--accent); }
-.tag-counter { background:var(--green-bg); color:var(--green); }
-.tag-basic { background:var(--yellow-bg); color:var(--yellow); }
-.conf-ok { color:var(--green); font-weight:700; font-size:11px; }
-.conf-nok { color:var(--red); font-weight:700; font-size:11px; }
-.order-num { color:var(--accent); font-weight:600; font-size:11px; cursor:pointer; }
-.order-num:hover { text-decoration:underline; }
-.status-pill { display:inline-block; padding:2px 8px; border-radius:12px; font-size:10px; font-weight:700; }
-.pill-open    { background:#eff6ff; color:var(--accent); }
-.pill-inprog  { background:var(--orange-bg); color:var(--orange); }
-.pill-closed  { background:var(--green-bg); color:var(--green); }
+/* ── EQUIPMENT DETAIL VIEW ── */
+.eq-view{flex:1;display:flex;flex-direction:column;overflow:hidden;}
+.top-panels{display:grid;grid-template-columns:1fr 1fr 1fr;border-bottom:1px solid var(--border);flex-shrink:0;background:var(--white);}
+.panel{padding:14px;border-right:1px solid var(--border);overflow:auto;max-height:310px;}
+.panel:last-child{border-right:none;}
+.panel-title{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--dim);margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;}
+.info-tbl{width:100%;border-collapse:collapse;}
+.info-tbl tr{border-bottom:1px solid var(--border);}
+.info-tbl tr:last-child{border-bottom:none;}
+.info-tbl td{padding:4px 0;font-size:11px;vertical-align:top;line-height:1.5;}
+.info-tbl td:first-child{color:var(--sec);width:46%;padding-right:8px;}
+.info-tbl td:last-child{font-weight:500;}
+.panel-btn{margin-top:10px;width:100%;height:30px;background:var(--acc);color:#fff;border:none;border-radius:var(--r);font-size:11px;font-weight:600;transition:.15s;}
+.panel-btn:hover{background:var(--acc-d);}
+.panel-btn.sec{background:var(--white);border:1px solid var(--border);color:var(--sec);}
+.panel-btn.sec:hover{border-color:var(--border2);color:var(--text);}
+.d-tbl{width:100%;border-collapse:collapse;}
+.d-tbl th{text-align:left;padding:5px 4px;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--dim);border-bottom:2px solid var(--border);}
+.d-tbl td{padding:6px 4px;font-size:11px;border-bottom:1px solid var(--border);vertical-align:middle;}
+.d-tbl tr:last-child td{border-bottom:none;}
+.d-tbl tr:hover td{background:var(--bg);}
+.val-big{font-weight:700;font-size:13px;}
+.upd{height:22px;padding:0 8px;border:1px solid var(--border);background:var(--white);color:var(--sec);font-size:10px;border-radius:4px;transition:.15s;font-family:inherit;white-space:nowrap;}
+.upd:hover{border-color:var(--acc);color:var(--acc);background:var(--acc-l);}
+.upd:disabled{opacity:.4;cursor:not-allowed;}
+.ctrl-next.ok{color:var(--green);font-weight:700;}
+.ctrl-next.uskoro{color:var(--yellow);font-weight:700;}
+.ctrl-next.kasni{color:var(--red);font-weight:700;}
+.ctrl-next.none{color:var(--dim);}
+.row-kasni td{background:rgba(220,38,38,.04)!important;}
+.row-uskoro td{background:rgba(217,119,6,.04)!important;}
+.eq-status-toggle{display:flex;align-items:center;gap:6px;margin-top:8px;}
 
-/* ─── DIALOGS ─── */
-.overlay { position:fixed; inset:0; background:rgba(0,0,0,.45); z-index:1000; display:none; align-items:center; justify-content:center; backdrop-filter:blur(2px); }
-.overlay.open { display:flex; }
-.dlg { background:var(--white); border-radius:10px; box-shadow:var(--shadow-lg); min-width:380px; max-width:500px; width:90%; animation:dlgIn .18s ease; }
-@keyframes dlgIn { from { opacity:0; transform:translateY(-10px) scale(.97); } }
-.dlg-hdr { padding:16px 18px 12px; border-bottom:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; }
-.dlg-title { font-size:14px; font-weight:700; color:var(--text); }
-.dlg-close { background:none; border:none; font-size:18px; color:var(--text-dim); cursor:pointer; padding:2px 5px; border-radius:4px; line-height:1; }
-.dlg-close:hover { background:var(--bg); color:var(--text); }
-.dlg-body { padding:16px 18px; display:flex; flex-direction:column; gap:12px; max-height:70vh; overflow-y:auto; }
-.dlg-info { font-size:12px; color:var(--text-sec); line-height:1.5; background:var(--bg); padding:8px 10px; border-radius:6px; border-left:3px solid var(--accent); }
-.dlg-info.warn { border-left-color:var(--red); }
-.field { display:flex; flex-direction:column; gap:4px; }
-.field label { font-size:11px; font-weight:600; color:var(--text-sec); text-transform:uppercase; letter-spacing:.05em; }
-.field input, .field select, .field textarea {
-  border:1px solid var(--border); border-radius:6px; padding:8px 10px;
-  font-size:13px; color:var(--text); font-family:inherit; outline:none;
-  background:var(--white); transition:.15s;
-}
-.field input:focus, .field select:focus, .field textarea:focus { border-color:var(--accent); box-shadow:0 0 0 3px rgba(37,99,235,.08); }
-.field input[readonly] { background:var(--bg); color:var(--text-sec); cursor:not-allowed; }
-.field-row { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
-.dlg-footer { padding:12px 18px; border-top:1px solid var(--border); display:flex; gap:8px; justify-content:flex-end; }
-.dbtn { height:34px; padding:0 16px; border-radius:6px; font-size:13px; font-family:inherit; cursor:pointer; font-weight:600; transition:.15s; }
-.dbtn.cancel { background:var(--white); border:1px solid var(--border); color:var(--text-sec); }
-.dbtn.cancel:hover { border-color:var(--border-dark); color:var(--text); }
-.dbtn.ok { background:var(--accent); border:1px solid var(--accent); color:#fff; }
-.dbtn.ok:hover { background:var(--accent-dark); }
-.dbtn.nok { background:var(--red-bg); border:1px solid var(--red); color:var(--red); }
-.dbtn.nok:hover { background:rgba(220,38,38,.15); }
+/* ── LOWER PANELS ── */
+.lower-panels{flex:1;display:grid;grid-template-columns:1fr 1fr;min-height:0;background:var(--border);gap:1px;}
+.lpanel{background:var(--white);display:flex;flex-direction:column;overflow:hidden;}
+.lp-hdr{height:38px;background:var(--bg);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 12px;gap:8px;flex-shrink:0;}
+.lp-title{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--dim);}
+.lp-actions{margin-left:auto;display:flex;gap:5px;}
+.lp-btn{height:24px;padding:0 9px;border:1px solid var(--border);background:var(--white);color:var(--sec);font-size:10px;border-radius:4px;transition:.15s;font-family:inherit;font-weight:500;}
+.lp-btn:hover{border-color:var(--border2);color:var(--text);}
+.lp-btn.acc{background:var(--acc);border-color:var(--acc);color:#fff;}
+.lp-btn.acc:hover{background:var(--acc-d);}
+.lp-body{overflow:auto;flex:1;}
+.mini-tbl{width:100%;border-collapse:collapse;font-size:11px;}
+.mini-tbl th{position:sticky;top:0;z-index:1;text-align:left;padding:5px 8px;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--dim);background:var(--bg);border-bottom:1px solid var(--border);white-space:nowrap;}
+.mini-tbl td{padding:6px 8px;border-bottom:1px solid rgba(226,228,233,.6);vertical-align:middle;}
+.mini-tbl tbody tr:hover td{background:var(--bg);cursor:pointer;}
+.ts{font-size:10px;color:var(--sec);white-space:nowrap;}
+.tag{display:inline-block;padding:1px 6px;border-radius:3px;font-size:9px;font-weight:700;white-space:nowrap;}
+.tag-ctrl{background:#eff6ff;color:var(--acc);}
+.tag-cnt{background:var(--green-bg);color:var(--green);}
+.tag-basic{background:var(--yellow-bg);color:var(--yellow);}
+.conf-ok{color:var(--green);font-weight:700;font-size:10px;}
+.conf-nok{color:var(--red);font-weight:700;font-size:10px;}
+.srv-num{color:var(--acc);font-weight:600;}
 
-/* ─── MISC ─── */
-.badge-tag { display:inline-block; padding:1px 8px; border-radius:4px; font-size:11px; font-weight:700; }
-.badge-a { background:var(--accent-light); color:var(--accent); }
-.badge-b { background:var(--green-bg); color:var(--green); }
-.badge-c { background:var(--yellow-bg); color:var(--yellow); }
-.toast { position:fixed; bottom:20px; right:20px; background:var(--text); color:#fff; padding:10px 16px; border-radius:8px; font-size:13px; font-weight:500; z-index:9999; opacity:0; transition:opacity .3s; pointer-events:none; }
-.toast.show { opacity:1; }
-.toast.error { background:var(--red); }
-.toast.success { background:var(--green); }
+/* ── ADMIN PANEL ── */
+.admin-view{flex:1;display:flex;flex-direction:column;overflow:hidden;}
+.admin-tabs{display:flex;border-bottom:1px solid var(--border);background:var(--white);padding:0 16px;flex-shrink:0;}
+.a-tab{height:42px;padding:0 16px;font-size:12px;font-weight:600;color:var(--sec);border-bottom:2px solid transparent;cursor:pointer;display:flex;align-items:center;transition:.15s;}
+.a-tab:hover{color:var(--text);}
+.a-tab.active{color:var(--acc);border-bottom-color:var(--acc);}
+.admin-body{flex:1;overflow-y:auto;padding:16px;}
+.admin-section{background:var(--white);border-radius:var(--r);border:1px solid var(--border);box-shadow:var(--sh);margin-bottom:16px;}
+.admin-sec-hdr{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--border);}
+.admin-sec-hdr h3{font-size:13px;font-weight:700;color:var(--text);}
+.admin-tbl{width:100%;border-collapse:collapse;}
+.admin-tbl th{text-align:left;padding:8px 16px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--dim);border-bottom:1px solid var(--border);background:var(--bg);}
+.admin-tbl td{padding:10px 16px;font-size:12px;border-bottom:1px solid rgba(226,228,233,.7);vertical-align:middle;}
+.admin-tbl tbody tr:last-child td{border-bottom:none;}
+.admin-tbl tbody tr:hover td{background:var(--bg);}
+.role-badge{display:inline-block;padding:2px 8px;border-radius:4px;font-size:10px;font-weight:700;}
+.rb-admin{background:#ede9fe;color:#7c3aed;}
+.rb-menadzer{background:var(--acc-l);color:var(--acc);}
+.rb-operater{background:var(--green-bg);color:var(--green);}
+.rb-gost{background:var(--border);color:var(--sec);}
+.row-actions{display:flex;gap:6px;}
+.ra-btn{height:24px;padding:0 10px;border:1px solid var(--border);background:var(--white);color:var(--sec);font-size:11px;border-radius:4px;transition:.15s;font-family:inherit;}
+.ra-btn:hover{border-color:var(--border2);color:var(--text);}
+.ra-btn.danger{color:var(--red);}
+.ra-btn.danger:hover{border-color:var(--red);background:var(--red-bg);}
+.ra-btn.acc{background:var(--acc);border-color:var(--acc);color:#fff;}
 
-/* scrollbar */
-::-webkit-scrollbar { width:6px; height:6px; }
-::-webkit-scrollbar-track { background:transparent; }
-::-webkit-scrollbar-thumb { background:var(--border-dark); border-radius:3px; }
-::-webkit-scrollbar-thumb:hover { background:#9ca3af; }
+/* ── DIALOGS ── */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:1000;display:none;align-items:center;justify-content:center;backdrop-filter:blur(2px);}
+.overlay.open{display:flex;}
+.dlg{background:var(--white);border-radius:10px;box-shadow:var(--sh-lg);min-width:360px;max-width:520px;width:90%;animation:dlgIn .18s ease;max-height:90vh;display:flex;flex-direction:column;}
+@keyframes dlgIn{from{opacity:0;transform:translateY(-10px) scale(.97);}}
+.dlg-hdr{padding:16px 18px 12px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-shrink:0;}
+.dlg-title{font-size:14px;font-weight:700;color:var(--text);}
+.dlg-x{background:none;border:none;font-size:20px;color:var(--dim);padding:2px 5px;border-radius:4px;line-height:1;}
+.dlg-x:hover{background:var(--bg);color:var(--text);}
+.dlg-body{padding:16px 18px;display:flex;flex-direction:column;gap:12px;overflow-y:auto;}
+.dlg-info{font-size:12px;color:var(--sec);line-height:1.5;background:var(--bg);padding:8px 10px;border-radius:var(--r);border-left:3px solid var(--acc);}
+.dlg-info.warn{border-left-color:var(--red);}
+.field{display:flex;flex-direction:column;gap:4px;}
+.field label{font-size:10px;font-weight:700;color:var(--sec);text-transform:uppercase;letter-spacing:.05em;}
+.field input,.field select,.field textarea{border:1px solid var(--border);border-radius:var(--r);padding:8px 10px;font-size:12px;color:var(--text);font-family:inherit;outline:none;transition:.15s;background:var(--white);}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(37,99,235,.08);}
+.field input[readonly]{background:var(--bg);color:var(--sec);cursor:not-allowed;}
+.field textarea{resize:vertical;}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.dlg-ftr{padding:12px 18px;border-top:1px solid var(--border);display:flex;gap:8px;justify-content:flex-end;flex-shrink:0;}
+.db{height:34px;padding:0 16px;border-radius:var(--r);font-size:12px;font-family:inherit;font-weight:600;transition:.15s;}
+.db.cancel{background:var(--white);border:1px solid var(--border);color:var(--sec);}
+.db.cancel:hover{border-color:var(--border2);color:var(--text);}
+.db.ok{background:var(--acc);border:1px solid var(--acc);color:#fff;}
+.db.ok:hover{background:var(--acc-d);}
+.db.nok{background:var(--red-bg);border:1px solid var(--red);color:var(--red);}
+.db.nok:hover{background:rgba(220,38,38,.2);}
+.db.danger{background:var(--red-bg);border:1px solid var(--red);color:var(--red);}
 
-/* Order edit clickable row */
-.srv-row { cursor:pointer; }
+/* ── EXPANDED MODAL (logs/service) ── */
+.big-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:2000;display:none;align-items:flex-start;justify-content:center;padding:20px;backdrop-filter:blur(3px);}
+.big-overlay.open{display:flex;}
+.big-modal{background:var(--white);border-radius:10px;box-shadow:var(--sh-lg);width:100%;max-width:1100px;max-height:calc(100vh - 40px);display:flex;flex-direction:column;animation:dlgIn .2s ease;}
+.bm-hdr{padding:14px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-shrink:0;}
+.bm-title{font-size:14px;font-weight:700;color:var(--text);}
+.bm-body{flex:1;overflow:auto;min-height:0;}
+.sort-th{cursor:pointer;user-select:none;}
+.sort-th:hover{color:var(--acc);}
+.sort-th.asc::after{content:' ▲';font-size:8px;}
+.sort-th.desc::after{content:' ▼';font-size:8px;}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:20px;right:20px;background:var(--text);color:#fff;padding:10px 16px;border-radius:var(--r);font-size:12px;font-weight:500;z-index:9998;opacity:0;transition:opacity .3s;pointer-events:none;}
+.toast.show{opacity:1;}
+.toast.err{background:var(--red);}
+.toast.ok{background:var(--green);}
+
+.empty-txt{padding:24px;text-align:center;color:var(--dim);font-size:12px;}
 </style>
 </head>
 <body>
 
-<!-- TOPBAR -->
-<div class="topbar">
-  <div class="logo">EMS <span>Evidencija kompresora</span></div>
-  <div class="topbar-sep"></div>
-  <span class="topbar-title">Verzija 1.0</span>
-  <div class="topbar-actions">
-    <button class="topbar-btn" onclick="exportCSV()">⬇ Izvoz CSV</button>
-    <button class="topbar-btn" onclick="window.print()">🖨 Ispis</button>
-  </div>
-</div>
-
-<!-- MAIN -->
-<div class="main">
-
-  <!-- SIDEBAR -->
-  <div class="sidebar">
-    <div class="sidebar-header">Oprema</div>
-    <div class="sidebar-search">
-      <input type="text" placeholder="Pretraži opremu..." id="sidebarSearch" oninput="filterSidebar(this.value)">
+<!-- ═══ LOGIN ═══ -->
+<div id="loginPage">
+  <div class="login-box">
+    <div class="login-logo">
+      <h1>EMS</h1>
+      <p>Evidencija opreme – Prijavite se</p>
     </div>
-    <div id="navList"></div>
-    <div class="sidebar-footer">
-      <button class="add-eq-btn" onclick="openAddEquipment()">+ Dodaj kompresor</button>
+    <div class="login-error" id="loginErr"></div>
+    <div class="login-field">
+      <label>Korisničko ime</label>
+      <input type="text" id="loginUser" placeholder="korisničko_ime" autocomplete="username" onkeydown="if(event.key==='Enter')loginSubmit()">
     </div>
-  </div>
-
-  <!-- CONTENT -->
-  <div class="content" id="content">
-    <div class="empty-state" id="emptyState">
-      <div class="big-icon">⚙️</div>
-      <p>Odaberite kompresor iz liste</p>
+    <div class="login-field">
+      <label>Lozinka</label>
+      <input type="password" id="loginPass" placeholder="••••••••" autocomplete="current-password" onkeydown="if(event.key==='Enter')loginSubmit()">
     </div>
-    <div id="equipmentView" style="display:none; flex-direction:column; flex:1; overflow:hidden; display:none;">
-      <!-- Content injected by JS -->
+    <button class="login-btn" onclick="loginSubmit()">Prijavite se</button>
+    <div class="login-hints">
+      <p>Testni nalozi:</p>
+      <div class="hint-grid">
+        <div class="hint-item"><strong>admin</strong> / admin123</div>
+        <div class="hint-item"><strong>menadzer</strong> / menadzer123</div>
+        <div class="hint-item"><strong>operater</strong> / operater123</div>
+        <div class="hint-item"><strong>gost</strong> / gost123</div>
+      </div>
     </div>
   </div>
 </div>
 
-<!-- ═══════════════ DIALOGS ═══════════════ -->
+<!-- ═══ APP ═══ -->
+<div id="app">
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="topbar-brand">
+      <div class="name">EMS – Evidencija opreme</div>
+      <div class="ver" id="tbVer">Verzija 2.0</div>
+    </div>
+    <div class="topbar-sep"></div>
+    <div class="topbar-right">
+      <div id="tbAdminBtn" style="display:none">
+        <button class="tb-btn accent" onclick="goAdmin()">⚙ Admin panel</button>
+      </div>
+      <div class="topbar-user" id="tbUser"></div>
+      <button class="tb-btn danger" onclick="doLogout()">Odjava</button>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main">
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+      <div class="sb-head"><h3>Oprema</h3></div>
+      <div class="sb-search">
+        <input type="text" id="sbSearch" placeholder="Pretraži..." oninput="renderSidebar()">
+      </div>
+      <div class="sb-body" id="sbBody"></div>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="content" id="content"></div>
+  </div>
+</div>
+
+<!-- ═══ DIALOGS ═══ -->
 
 <!-- Counter Update -->
 <div class="overlay" id="dlgCounter">
   <div class="dlg">
-    <div class="dlg-hdr">
-      <div class="dlg-title" id="dlgCounterTitle">Ažuriranje brojača</div>
-      <button class="dlg-close" onclick="closeDialog('dlgCounter')">✕</button>
-    </div>
+    <div class="dlg-hdr"><div class="dlg-title" id="dlgCntTitle">Ažuriranje brojača</div><button class="dlg-x" onclick="closeDlg('dlgCounter')">✕</button></div>
     <div class="dlg-body">
-      <div class="dlg-info" id="dlgCounterInfo">Unesite novu vrijednost.</div>
-      <div class="field-row">
-        <div class="field"><label>Trenutna vrijednost</label><input type="text" id="dlgCounterCurrent" readonly></div>
-        <div class="field"><label>Nova vrijednost</label><input type="number" id="dlgCounterValue" step="any"></div>
+      <div class="dlg-info" id="dlgCntInfo"></div>
+      <div class="frow">
+        <div class="field"><label>Trenutna vrednost</label><input type="text" id="dlgCntCur" readonly></div>
+        <div class="field"><label>Nova vrednost</label><input type="number" id="dlgCntVal" step="any"></div>
       </div>
-      <div class="field"><label>Ime operatera</label><input type="text" id="dlgCounterOp" placeholder="Ime i prezime" maxlength="30"></div>
     </div>
-    <div class="dlg-footer">
-      <button class="dbtn cancel" onclick="closeDialog('dlgCounter')">Odustani</button>
-      <button class="dbtn ok" onclick="submitCounter()">Potvrdi</button>
+    <div class="dlg-ftr">
+      <button class="db cancel" onclick="closeDlg('dlgCounter')">Odustani</button>
+      <button class="db ok" onclick="submitCounter()">Potvrdi</button>
     </div>
   </div>
 </div>
 
 <!-- Control Operation -->
-<div class="overlay" id="dlgControl">
+<div class="overlay" id="dlgCtrl">
   <div class="dlg">
-    <div class="dlg-hdr">
-      <div class="dlg-title" id="dlgControlTitle">Unos kontrolne operacije</div>
-      <button class="dlg-close" onclick="closeDialog('dlgControl')">✕</button>
-    </div>
+    <div class="dlg-hdr"><div class="dlg-title" id="dlgCtrlTitle">Unos kontrole</div><button class="dlg-x" onclick="closeDlg('dlgCtrl')">✕</button></div>
     <div class="dlg-body">
-      <div class="dlg-info">Unesite rezultat. Pritisnite <strong>Potvrdi NOK</strong> ako postoji problem — automatski će se kreirati servisni nalog.</div>
-      <div class="field-row">
-        <div class="field"><label>Ime operatera</label><input type="text" id="dlgCtrlOp" placeholder="Ime i prezime" maxlength="30"></div>
-        <div class="field"><label>Vrijednost (hrad / bar)</label><input type="number" id="dlgCtrlValue" step="any"></div>
+      <div class="dlg-info">Unesite vrednost i izaberite rezultat. <strong>NOK</strong> automatski kreira servisni nalog.</div>
+      <div class="frow">
+        <div class="field"><label>Vrednost</label><input type="number" id="dlgCtrlVal" step="any"></div>
+        <div class="field"><label>Napomena (opcionalno)</label><input type="text" id="dlgCtrlNote" placeholder="..."></div>
       </div>
-      <div class="field"><label>Napomena</label><input type="text" id="dlgCtrlNote" placeholder="Opcionalna napomena..."></div>
     </div>
-    <div class="dlg-footer">
-      <button class="dbtn cancel" onclick="closeDialog('dlgControl')">Odustani</button>
-      <button class="dbtn nok" onclick="submitControl('NOK')">Potvrdi NOK ⚠</button>
-      <button class="dbtn ok" onclick="submitControl('OK')">Potvrdi OK ✓</button>
+    <div class="dlg-ftr">
+      <button class="db cancel" onclick="closeDlg('dlgCtrl')">Odustani</button>
+      <button class="db nok" onclick="submitCtrl('NOK')">Potvrdi NOK ⚠</button>
+      <button class="db ok" onclick="submitCtrl('OK')">Potvrdi OK ✓</button>
     </div>
   </div>
 </div>
@@ -300,703 +405,1268 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; b
 <!-- NOK Reason -->
 <div class="overlay" id="dlgNOK">
   <div class="dlg">
-    <div class="dlg-hdr">
-      <div class="dlg-title">⚠️ Opis problema (NOK)</div>
-      <button class="dlg-close" onclick="closeDialog('dlgNOK')">✕</button>
-    </div>
+    <div class="dlg-hdr"><div class="dlg-title">⚠ Opis problema</div><button class="dlg-x" onclick="closeDlg('dlgNOK')">✕</button></div>
     <div class="dlg-body">
-      <div class="dlg-info warn">Automatski će se kreirati servisni nalog. Opišite problem što detaljnije.</div>
-      <div class="field">
-        <label>Razlog / opis problema</label>
-        <textarea id="dlgNOKReason" rows="4" placeholder="Unesite opis problema..."></textarea>
-      </div>
+      <div class="dlg-info warn">Biće kreiran servisni nalog. Opišite problem što detaljnije.</div>
+      <div class="field"><label>Razlog / opis problema</label><textarea id="dlgNOKReason" rows="3" placeholder="Opis problema..."></textarea></div>
     </div>
-    <div class="dlg-footer">
-      <button class="dbtn cancel" onclick="closeDialog('dlgNOK')">Odustani</button>
-      <button class="dbtn nok" onclick="submitNOK()">Kreiraj servisni nalog</button>
+    <div class="dlg-ftr">
+      <button class="db cancel" onclick="closeDlg('dlgNOK')">Odustani</button>
+      <button class="db nok" onclick="submitNOK()">Kreiraj servisni nalog</button>
     </div>
   </div>
 </div>
 
-<!-- PIN Dialog -->
-<div class="overlay" id="dlgPIN">
-  <div class="dlg" style="max-width:320px;">
-    <div class="dlg-hdr">
-      <div class="dlg-title">🔐 PIN autorizacija</div>
-      <button class="dlg-close" onclick="closeDialog('dlgPIN')">✕</button>
-    </div>
-    <div class="dlg-body">
-      <div class="dlg-info">Unesite PIN kod za zaštićenu operaciju.</div>
-      <div class="field">
-        <label>PIN kod</label>
-        <input type="password" id="dlgPINInput" placeholder="● ● ● ● ●" maxlength="5" style="text-align:center; letter-spacing:.4em; font-size:16px;" onkeydown="if(event.key==='Enter') submitPIN()">
-      </div>
-    </div>
-    <div class="dlg-footer">
-      <button class="dbtn cancel" onclick="closeDialog('dlgPIN')">Odustani</button>
-      <button class="dbtn ok" onclick="submitPIN()">Potvrdi</button>
-    </div>
-  </div>
-</div>
-
-<!-- Edit Basic Info -->
+<!-- Edit Equipment -->
 <div class="overlay" id="dlgEdit">
-  <div class="dlg" style="max-width:520px;">
-    <div class="dlg-hdr">
-      <div class="dlg-title">✏️ Uredi osnovne podatke</div>
-      <button class="dlg-close" onclick="closeDialog('dlgEdit')">✕</button>
-    </div>
+  <div class="dlg" style="max-width:560px;">
+    <div class="dlg-hdr"><div class="dlg-title">✏ Izmena podataka opreme</div><button class="dlg-x" onclick="closeDlg('dlgEdit')">✕</button></div>
     <div class="dlg-body">
-      <div class="field-row">
-        <div class="field"><label>Naziv opreme</label><input type="text" id="editName"></div>
-        <div class="field"><label>Proizvođač</label><input type="text" id="editManufacturer"></div>
+      <div class="frow">
+        <div class="field"><label>Naziv *</label><input type="text" id="eN"></div>
+        <div class="field"><label>Proizvođač</label><input type="text" id="eMfr"></div>
       </div>
-      <div class="field-row">
-        <div class="field"><label>Serijski broj</label><input type="text" id="editSerial"></div>
-        <div class="field"><label>Asset broj</label><input type="text" id="editAsset"></div>
+      <div class="frow">
+        <div class="field"><label>Tip opreme</label><select id="eType"></select></div>
+        <div class="field"><label>Lokacija</label><select id="eLoc"></select></div>
       </div>
-      <div class="field-row">
-        <div class="field"><label>Lokacija</label><input type="text" id="editLocation"></div>
-        <div class="field"><label>Godina proiz.</label><input type="number" id="editYear"></div>
+      <div class="frow">
+        <div class="field"><label>Serijski broj</label><input type="text" id="eSer"></div>
+        <div class="field"><label>Asset broj</label><input type="text" id="eAsset"></div>
       </div>
-      <div class="field-row">
-        <div class="field"><label>Tip kompresora</label><input type="text" id="editCtype"></div>
-        <div class="field"><label>Hlađenje</label><input type="text" id="editCooling"></div>
+      <div class="frow">
+        <div class="field"><label>Godina proiz.</label><input type="number" id="eYear"></div>
+        <div class="field"><label>Tip kompresora</label><input type="text" id="eCtype"></div>
       </div>
-      <div class="field-row">
-        <div class="field"><label>Snaga motora</label><input type="text" id="editPower"></div>
-        <div class="field"><label>Max. stupnjevi</label><input type="number" id="editMaxStage"></div>
+      <div class="frow">
+        <div class="field"><label>Hlađenje</label><input type="text" id="eCool"></div>
+        <div class="field"><label>Snaga motora</label><input type="text" id="ePow"></div>
       </div>
-      <div class="field-row">
-        <div class="field"><label>Max. kapacitet</label><input type="text" id="editMaxCap"></div>
-        <div class="field"><label>Prioritetna ploča</label><input type="text" id="editPanel" maxlength="5"></div>
+      <div class="frow">
+        <div class="field"><label>Max. stepen</label><input type="number" id="eStg"></div>
+        <div class="field"><label>Max. kapacitet</label><input type="text" id="eCap"></div>
       </div>
-      <div class="field-row">
-        <div class="field"><label>Min. ulazni tlak</label><input type="text" id="editMinP"></div>
-        <div class="field"><label>Max. ulazni tlak</label><input type="text" id="editMaxP"></div>
+      <div class="frow">
+        <div class="field"><label>Min. pritisak ulaza</label><input type="text" id="eMinP"></div>
+        <div class="field"><label>Max. pritisak ulaza</label><input type="text" id="eMaxP"></div>
       </div>
-      <div class="field"><label>Napomena</label><input type="text" id="editNotes"></div>
-      <div style="border-top:1px solid var(--border); padding-top:12px; margin-top:4px;">
-        <div class="field-row">
-          <div class="field"><label>Ime operatera *</label><input type="text" id="editOperator" placeholder="Obavezno"></div>
-          <div class="field"><label>PIN kod *</label><input type="password" id="editPIN" placeholder="●●●●●" maxlength="5"></div>
-        </div>
+      <div class="frow">
+        <div class="field"><label>Prioritetna tabla</label><input type="text" id="ePanel" maxlength="5"></div>
+        <div class="field"><label>Status</label><select id="eStatus"><option>Aktivan</option><option>Zastoj</option></select></div>
       </div>
+      <div class="field"><label>Napomene</label><textarea id="eNotes" rows="2"></textarea></div>
     </div>
-    <div class="dlg-footer">
-      <button class="dbtn cancel" onclick="closeDialog('dlgEdit')">Odustani</button>
-      <button class="dbtn ok" onclick="submitEdit()">Spremi promjene</button>
+    <div class="dlg-ftr">
+      <button class="db cancel" onclick="closeDlg('dlgEdit')">Odustani</button>
+      <button class="db ok" onclick="submitEdit()">Sačuvaj promene</button>
     </div>
   </div>
 </div>
 
 <!-- Add Equipment -->
 <div class="overlay" id="dlgAddEq">
-  <div class="dlg" style="max-width:520px;">
-    <div class="dlg-hdr">
-      <div class="dlg-title">+ Dodaj novi kompresor</div>
-      <button class="dlg-close" onclick="closeDialog('dlgAddEq')">✕</button>
-    </div>
+  <div class="dlg" style="max-width:560px;">
+    <div class="dlg-hdr"><div class="dlg-title">+ Dodaj novu opremu</div><button class="dlg-x" onclick="closeDlg('dlgAddEq')">✕</button></div>
     <div class="dlg-body">
-      <div class="field-row">
-        <div class="field"><label>Naziv opreme *</label><input type="text" id="addName" placeholder="npr. Atlas Copco NGP8+"></div>
-        <div class="field"><label>Proizvođač</label><input type="text" id="addManufacturer"></div>
+      <div class="field"><label>Naziv *</label><input type="text" id="aN" placeholder="npr. Atlas Copco NGP8+"></div>
+      <div class="frow">
+        <div class="field"><label>Tip opreme</label><select id="aType"></select></div>
+        <div class="field"><label>Lokacija</label><select id="aLoc"></select></div>
       </div>
-      <div class="field-row">
-        <div class="field"><label>Serijski broj</label><input type="text" id="addSerial"></div>
-        <div class="field"><label>Asset broj</label><input type="text" id="addAsset"></div>
+      <div class="frow">
+        <div class="field"><label>Proizvođač</label><input type="text" id="aMfr"></div>
+        <div class="field"><label>Godina proiz.</label><input type="number" id="aYear" placeholder="2024"></div>
       </div>
-      <div class="field-row">
-        <div class="field"><label>Lokacija</label><input type="text" id="addLocation" placeholder="npr. ZG-Zapad"></div>
-        <div class="field"><label>Godina proiz.</label><input type="number" id="addYear" placeholder="2024"></div>
-      </div>
-      <div class="field-row">
-        <div class="field"><label>Tip kompresora</label><input type="text" id="addCtype"></div>
-        <div class="field"><label>Hlađenje</label><input type="text" id="addCooling"></div>
-      </div>
-      <div class="field-row">
-        <div class="field"><label>Snaga motora</label><input type="text" id="addPower"></div>
-        <div class="field"><label>Prioritetna ploča</label><input type="text" id="addPanel"></div>
+      <div class="frow">
+        <div class="field"><label>Serijski broj</label><input type="text" id="aSer"></div>
+        <div class="field"><label>Asset broj</label><input type="text" id="aAsset"></div>
       </div>
     </div>
-    <div class="dlg-footer">
-      <button class="dbtn cancel" onclick="closeDialog('dlgAddEq')">Odustani</button>
-      <button class="dbtn ok" onclick="submitAddEquipment()">Dodaj kompresor</button>
+    <div class="dlg-ftr">
+      <button class="db cancel" onclick="closeDlg('dlgAddEq')">Odustani</button>
+      <button class="db ok" onclick="submitAddEq()">Dodaj opremu</button>
     </div>
   </div>
 </div>
 
-<!-- New Service Order -->
-<div class="overlay" id="dlgService">
-  <div class="dlg" style="max-width:460px;">
-    <div class="dlg-hdr">
-      <div class="dlg-title" id="dlgServiceTitle">📋 Novi servisni nalog</div>
-      <button class="dlg-close" onclick="closeDialog('dlgService')">✕</button>
-    </div>
+<!-- Service Order -->
+<div class="overlay" id="dlgSrv">
+  <div class="dlg" style="max-width:480px;">
+    <div class="dlg-hdr"><div class="dlg-title" id="dlgSrvTitle">Servisni nalog</div><button class="dlg-x" onclick="closeDlg('dlgSrv')">✕</button></div>
     <div class="dlg-body">
-      <div class="field-row">
-        <div class="field"><label>Datum</label><input type="date" id="srvDate"></div>
-        <div class="field"><label>Broj naloga</label><input type="text" id="srvOrderNum" readonly></div>
+      <div class="frow">
+        <div class="field"><label>Datum</label><input type="date" id="sDate"></div>
+        <div class="field"><label>Broj naloga</label><input type="text" id="sNum" readonly></div>
       </div>
-      <div class="field-row">
-        <div class="field"><label>Ime operatera</label><input type="text" id="srvOperator"></div>
-        <div class="field"><label>Radni sati</label><input type="number" id="srvHours"></div>
+      <div class="frow">
+        <div class="field"><label>Operater</label><input type="text" id="sOp" readonly></div>
+        <div class="field"><label>Radni sati</label><input type="number" id="sHrs"></div>
       </div>
-      <div class="field"><label>Opis / razlog servisa</label><textarea id="srvNote" rows="3"></textarea></div>
-      <div class="field-row">
-        <div class="field"><label>Tehničar</label><input type="text" id="srvTech"></div>
-        <div class="field"><label>Status</label>
-          <select id="srvStatus">
-            <option>Otvoren</option>
-            <option>U obradi</option>
-            <option>Zatvoren</option>
-          </select>
-        </div>
+      <div class="field"><label>Opis / razlog servisa</label><textarea id="sNote" rows="3"></textarea></div>
+      <div class="frow">
+        <div class="field"><label>Tehničar</label><input type="text" id="sTech"></div>
+        <div class="field"><label>Status</label><select id="sStat"><option>Otvoren</option><option>U obradi</option><option>Zatvoren</option></select></div>
       </div>
-      <div class="field"><label>Rješenje / napomena</label><input type="text" id="srvResolution" placeholder="Opcionalno"></div>
+      <div class="field"><label>Rešenje / napomena tehničara</label><input type="text" id="sRes" placeholder="Opcionalno"></div>
+      <div class="field" id="sCompField" style="display:none"><label>Datum završetka</label><input type="date" id="sComp"></div>
     </div>
-    <div class="dlg-footer">
-      <button class="dbtn cancel" onclick="closeDialog('dlgService')">Odustani</button>
-      <button class="dbtn ok" onclick="submitService()">Spremi nalog</button>
+    <div class="dlg-ftr">
+      <button class="db cancel" onclick="closeDlg('dlgSrv')">Odustani</button>
+      <button class="db ok" onclick="submitSrv()">Sačuvaj nalog</button>
     </div>
   </div>
 </div>
 
-<!-- Toast notification -->
+<!-- Add User (admin) -->
+<div class="overlay" id="dlgAddUser">
+  <div class="dlg">
+    <div class="dlg-hdr"><div class="dlg-title" id="dlgUserTitle">Dodaj korisnika</div><button class="dlg-x" onclick="closeDlg('dlgAddUser')">✕</button></div>
+    <div class="dlg-body">
+      <div class="frow">
+        <div class="field"><label>Korisničko ime *</label><input type="text" id="uUsername"></div>
+        <div class="field"><label>Puno ime *</label><input type="text" id="uFullName"></div>
+      </div>
+      <div class="frow">
+        <div class="field"><label>Uloga *</label><select id="uRole"><option value="gost">Gost</option><option value="operater">Operater</option><option value="menadzer">Menadžer</option><option value="admin">Administrator</option></select></div>
+        <div class="field"><label>Lozinka *</label><input type="password" id="uPass" placeholder="Min. 6 znakova"></div>
+      </div>
+    </div>
+    <div class="dlg-ftr">
+      <button class="db cancel" onclick="closeDlg('dlgAddUser')">Odustani</button>
+      <button class="db ok" onclick="submitAddUser()">Dodaj korisnika</button>
+    </div>
+  </div>
+</div>
+
+<!-- Edit User (admin) -->
+<div class="overlay" id="dlgEditUser">
+  <div class="dlg">
+    <div class="dlg-hdr"><div class="dlg-title">Izmena korisnika</div><button class="dlg-x" onclick="closeDlg('dlgEditUser')">✕</button></div>
+    <div class="dlg-body">
+      <div class="frow">
+        <div class="field"><label>Korisničko ime</label><input type="text" id="euUsername" readonly></div>
+        <div class="field"><label>Puno ime *</label><input type="text" id="euFullName"></div>
+      </div>
+      <div class="frow">
+        <div class="field"><label>Uloga *</label><select id="euRole"><option value="gost">Gost</option><option value="operater">Operater</option><option value="menadzer">Menadžer</option><option value="admin">Administrator</option></select></div>
+        <div class="field"><label>Nova lozinka (prazno = bez promene)</label><input type="password" id="euPass" placeholder="Ostavite prazno"></div>
+      </div>
+      <div class="field"><label>Status</label><select id="euActive"><option value="1">Aktivan</option><option value="0">Deaktiviran</option></select></div>
+    </div>
+    <div class="dlg-ftr">
+      <button class="db cancel" onclick="closeDlg('dlgEditUser')">Odustani</button>
+      <button class="db ok" onclick="submitEditUser()">Sačuvaj</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add Type/Location -->
+<div class="overlay" id="dlgAddItem">
+  <div class="dlg" style="max-width:400px;">
+    <div class="dlg-hdr"><div class="dlg-title" id="dlgAddItemTitle">Dodaj stavku</div><button class="dlg-x" onclick="closeDlg('dlgAddItem')">✕</button></div>
+    <div class="dlg-body">
+      <div class="field"><label id="dlgAddItemLbl">Naziv *</label><input type="text" id="dlgAddItemVal" placeholder="Naziv..."></div>
+    </div>
+    <div class="dlg-ftr">
+      <button class="db cancel" onclick="closeDlg('dlgAddItem')">Odustani</button>
+      <button class="db ok" onclick="submitAddItem()">Dodaj</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ EXPANDED MODALS ═══ -->
+
+<!-- Expanded Logs -->
+<div class="big-overlay" id="bigLogs">
+  <div class="big-modal">
+    <div class="bm-hdr">
+      <div class="bm-title" id="bigLogsTitle">Dnevnik rada</div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button class="lp-btn" onclick="exportLogsCSV()">⬇ CSV</button>
+        <button class="dlg-x" onclick="closeBig('bigLogs')">✕</button>
+      </div>
+    </div>
+    <div class="bm-body" id="bigLogsBody"></div>
+  </div>
+</div>
+
+<!-- Expanded Service Orders -->
+<div class="big-overlay" id="bigSrv">
+  <div class="big-modal">
+    <div class="bm-hdr">
+      <div class="bm-title" id="bigSrvTitle">Servisni nalozi</div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button class="lp-btn" onclick="exportSrvCSV()">⬇ CSV</button>
+        <button class="dlg-x" onclick="closeBig('bigSrv')">✕</button>
+      </div>
+    </div>
+    <div class="bm-body" id="bigSrvBody"></div>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <!-- ═══════════════ JAVASCRIPT ═══════════════ -->
 <script>
-let allEquipment = [];
-let currentEq = null;
-let currentLogs = [];
-let currentServices = [];
-let pendingControl = null; // { controlId, value, opName }
-let editingServiceId = null;
-let pinCallback = null;
+'use strict';
 
-// ─── INIT ────────────────────────────────────────────────────────────────────
-async function init() {
-  await loadSidebar();
+// ─── STATE ───────────────────────────────────────────────────────────────────
+const S = {
+  token: localStorage.getItem('ems_token'),
+  user: JSON.parse(localStorage.getItem('ems_user')||'null'),
+  version: '2.0',
+  view: 'dashboard',          // 'dashboard' | 'equipment' | 'admin'
+  equipId: null,
+  filterType: '',
+  filterLoc: '',
+  sbOpen: {},                 // typeId -> bool
+  allEq: [],
+  types: [],
+  locs: [],
+  users: [],
+  detail: null,
+  logs: [],
+  services: [],
+  adminTab: 'users',
+  // pending
+  pendingCntId: null,
+  pendingCtrlId: null,
+  pendingCtrl: null,
+  editSrvId: null,
+  editUserId: null,
+  addItemMode: null,          // 'type'|'location'
+  // sort state
+  logSort: {f:'id',asc:false},
+  srvSort: {f:'id',asc:false},
+};
+
+// ─── PERMISSIONS ─────────────────────────────────────────────────────────────
+const can = {
+  write:  ()=>['admin','menadzer','operater'].includes(S.user?.role),
+  manage: ()=>['admin','menadzer'].includes(S.user?.role),
+  admin:  ()=>S.user?.role==='admin',
+  createSrv: ()=>['admin','menadzer','operater'].includes(S.user?.role),
+  editSrv:   ()=>['admin','menadzer'].includes(S.user?.role),
+};
+
+// ─── API ─────────────────────────────────────────────────────────────────────
+async function api(method, url, body) {
+  try {
+    const opts = {method, headers:{'Content-Type':'application/json'}};
+    if(S.token) opts.headers['Authorization'] = 'Bearer '+S.token;
+    if(body) opts.body = JSON.stringify(body);
+    const r = await fetch(url, opts);
+    if(r.status===401){doLogout();return null;}
+    const d = await r.json();
+    if(!r.ok) throw new Error(d.error||'Greška');
+    return d;
+  } catch(e){showToast(e.message,'err');return null;}
 }
 
-async function loadSidebar() {
-  const res = await fetch('/api/equipment');
-  allEquipment = await res.json();
-  renderSidebar(allEquipment);
+// ─── AUTH ────────────────────────────────────────────────────────────────────
+async function loginSubmit(){
+  const u = document.getElementById('loginUser').value.trim();
+  const p = document.getElementById('loginPass').value;
+  const err = document.getElementById('loginErr');
+  err.style.display='none';
+  if(!u||!p){err.textContent='Unesite korisničko ime i lozinku';err.style.display='block';return;}
+  const r = await api('POST','/api/login',{username:u,password:p});
+  if(!r)return;
+  S.token=r.token; S.user=r.user;
+  localStorage.setItem('ems_token',S.token);
+  localStorage.setItem('ems_user',JSON.stringify(S.user));
+  await startApp();
 }
 
-function renderSidebar(list) {
-  const nav = document.getElementById('navList');
-  nav.innerHTML = list.map(eq => `
-    <div class="nav-item ${currentEq?.id === eq.id ? 'active' : ''}" onclick="selectEquipment(${eq.id})" data-name="${esc(eq.name)}">
-      <div>
-        <div class="nav-name">${esc(eq.name)}</div>
-        <div class="nav-sub">${esc(eq.location || '—')}</div>
+async function doLogout(){
+  if(S.token) await api('POST','/api/logout');
+  S.token=null; S.user=null;
+  localStorage.removeItem('ems_token');
+  localStorage.removeItem('ems_user');
+  document.getElementById('loginPage').style.display='flex';
+  document.getElementById('app').style.display='none';
+  document.getElementById('loginUser').value='';
+  document.getElementById('loginPass').value='';
+}
+
+// ─── APP INIT ────────────────────────────────────────────────────────────────
+async function startApp(){
+  document.getElementById('loginPage').style.display='none';
+  document.getElementById('app').style.display='flex';
+  // Topbar
+  const roleNames={admin:'Administrator',menadzer:'Menadžer',operater:'Operater',gost:'Gost'};
+  document.getElementById('tbUser').innerHTML=`
+    <div class="user-avatar">${S.user.full_name.charAt(0).toUpperCase()}</div>
+    <div class="user-info">
+      <div class="user-name">${esc(S.user.full_name)}</div>
+      <div class="user-role">${roleNames[S.user.role]||S.user.role}</div>
+    </div>`;
+  if(can.admin()) document.getElementById('tbAdminBtn').style.display='block';
+  // Fetch version
+  const vr = await api('GET','/api/version');
+  if(vr) document.getElementById('tbVer').textContent='Verzija '+vr.version;
+  await loadRefData();
+  await loadEquipment();
+  renderSidebar();
+  renderDashboard();
+}
+
+async function loadRefData(){
+  const [t,l] = await Promise.all([api('GET','/api/types'), api('GET','/api/locations')]);
+  if(t) S.types=t;
+  if(l) S.locs=l;
+}
+
+async function loadEquipment(){
+  let url='/api/equipment';
+  const p=[];
+  if(S.filterType) p.push('typeId='+S.filterType);
+  if(S.filterLoc) p.push('locationId='+S.filterLoc);
+  if(p.length) url+='?'+p.join('&');
+  const r = await api('GET',url);
+  if(r) S.allEq=r;
+}
+
+// ─── SIDEBAR ─────────────────────────────────────────────────────────────────
+function renderSidebar(){
+  const q = (document.getElementById('sbSearch')?.value||'').toLowerCase();
+  const body = document.getElementById('sbBody');
+  if(!body)return;
+  let html='';
+  S.types.forEach(type=>{
+    let items = S.allEq.filter(e=>e.equipment_type_id===type.id);
+    if(q) items=items.filter(e=>e.name.toLowerCase().includes(q)||(e.location_name||'').toLowerCase().includes(q));
+    // Always show type in sidebar even if no current match (use unfiltered)
+    const allForType = q ? items : S.allEq.filter(e=>e.equipment_type_id===type.id);
+    if(!allForType.length && !q) return; // skip empty types
+    const isOpen = S.sbOpen[type.id]||false;
+    const hasActive = allForType.some(e=>e.id===S.equipId);
+    html+=`<div class="type-group">
+      <div class="type-hdr ${hasActive?'has-active':''}" onclick="toggleSbType(${type.id})">
+        <div class="type-hdr-left">
+          <span class="type-arrow ${isOpen?'open':''}">▶</span>
+          <span class="type-name">${esc(type.name)}</span>
+        </div>
+        <span class="type-badge">${allForType.length}</span>
+      </div>
+      <div class="type-items ${isOpen?'open':''}">
+        ${allForType.map(e=>{
+          const dot = e.status==='Zastoj'?'dot-off':
+            (e.so_open>0||e.so_inprog>0)?'dot-warn':'dot-ok';
+          return `<div class="eq-item ${e.id===S.equipId?'active':''}" onclick="goEquipment(${e.id})">
+            <span class="eq-item-name">${esc(e.name)}</span>
+            <span class="eq-dot ${dot}"></span>
+          </div>`;
+        }).join('')}
+      </div>
+    </div>`;
+  });
+  body.innerHTML = html||'<div class="empty-txt">Nema opreme</div>';
+}
+
+function toggleSbType(tid){
+  S.sbOpen[tid]=!S.sbOpen[tid];
+  renderSidebar();
+}
+
+// ─── NAVIGATION ──────────────────────────────────────────────────────────────
+function goEquipment(id){
+  S.view='equipment'; S.equipId=id;
+  renderSidebar();
+  loadAndRenderEquipment(id);
+}
+
+function goAdmin(){
+  S.view='admin'; S.equipId=null;
+  renderSidebar();
+  renderAdmin();
+}
+
+async function goDashboard(){
+  S.view='dashboard'; S.equipId=null;
+  await loadEquipment();
+  renderSidebar();
+  renderDashboard();
+}
+
+// ─── DASHBOARD ───────────────────────────────────────────────────────────────
+function renderDashboard(){
+  const stats = computeStats(S.allEq);
+  const soTotal = stats.soOpen+stats.soInprog+stats.soClosed;
+  const pOpen  = soTotal ? Math.round(stats.soOpen/soTotal*100) : 0;
+  const pInp   = soTotal ? Math.round(stats.soInprog/soTotal*100) : 0;
+  const pCls   = 100-pOpen-pInp;
+
+  const locGroups = groupByLoc(S.allEq);
+
+  document.getElementById('content').innerHTML = `
+  <div class="dash-view">
+    <!-- FILTERS -->
+    <div class="filters-bar">
+      <span class="filter-label">Filter:</span>
+      <select class="filter-sel" onchange="setFilterType(this.value)">
+        <option value="">Svi tipovi opreme</option>
+        ${S.types.map(t=>`<option value="${t.id}" ${S.filterType==t.id?'selected':''}>${esc(t.name)}</option>`).join('')}
+      </select>
+      <select class="filter-sel" onchange="setFilterLoc(this.value)">
+        <option value="">Sve lokacije</option>
+        ${S.locs.map(l=>`<option value="${l.id}" ${S.filterLoc==l.id?'selected':''}>${esc(l.name)}</option>`).join('')}
+      </select>
+      ${(S.filterType||S.filterLoc)?`<button class="filter-reset" onclick="resetFilters()">✕ Poništi filtere</button>`:''}
+      <span style="margin-left:auto;font-size:11px;color:var(--sec)">Prikazano: <strong>${S.allEq.length}</strong> uređaja</span>
+      ${can.admin()?`<button class="tb-btn accent" onclick="openAddEq()" style="height:28px">+ Dodaj opremu</button>`:''}
+    </div>
+
+    <!-- DASHBOARD CARDS -->
+    <div class="dash-cards">
+      <div class="dash-card">
+        <div class="dc-label">Ukupno opreme</div>
+        <div class="dc-num">${stats.total}</div>
+        <div class="dc-sub">U prikazanoj listi</div>
+      </div>
+      <div class="dash-card">
+        <div class="dc-label">Status opreme</div>
+        <div class="dc-status">
+          <div class="dc-s-item">
+            <div class="dc-s-num" style="color:var(--green)">${stats.active}</div>
+            <div class="dc-s-lbl">U funkciji</div>
+          </div>
+          <div style="width:1px;background:var(--border);margin:0 4px;"></div>
+          <div class="dc-s-item">
+            <div class="dc-s-num" style="color:var(--sec)">${stats.standby}</div>
+            <div class="dc-s-lbl">U zastoju</div>
+          </div>
+        </div>
+      </div>
+      <div class="dash-card">
+        <div class="dc-label">Servisni nalozi</div>
+        <div class="dc-bar">
+          <div class="dc-bar-seg" style="width:${pOpen}%;background:var(--acc)"></div>
+          <div class="dc-bar-seg" style="width:${pInp}%;background:var(--orange)"></div>
+          <div class="dc-bar-seg" style="width:${pCls}%;background:var(--green)"></div>
+        </div>
+        <div class="dc-legend">
+          <div class="dc-leg-item"><div class="dc-leg-dot" style="background:var(--acc)"></div>${stats.soOpen} Otvoreni</div>
+          <div class="dc-leg-item"><div class="dc-leg-dot" style="background:var(--orange)"></div>${stats.soInprog} U obradi</div>
+          <div class="dc-leg-item"><div class="dc-leg-dot" style="background:var(--green)"></div>${stats.soClosed} Zatvoreni</div>
+        </div>
+      </div>
+      <div class="dash-card">
+        <div class="dc-label">Ukupno naloga</div>
+        <div class="dc-num">${soTotal}</div>
+        <div class="dc-sub">${stats.soOpen} otvorenih / ${stats.soInprog} u obradi</div>
       </div>
     </div>
-  `).join('') || '<div style="padding:14px; color:var(--text-dim); font-size:12px;">Nema opreme</div>';
-}
 
-function filterSidebar(q) {
-  const filtered = q ? allEquipment.filter(e => e.name.toLowerCase().includes(q.toLowerCase()) || (e.location||'').toLowerCase().includes(q.toLowerCase())) : allEquipment;
-  renderSidebar(filtered);
-}
-
-// ─── LOAD EQUIPMENT ──────────────────────────────────────────────────────────
-async function selectEquipment(id) {
-  const res = await fetch(`/api/equipment/${id}`);
-  currentEq = await res.json();
-  document.getElementById('emptyState').style.display = 'none';
-  const view = document.getElementById('equipmentView');
-  view.style.display = 'flex';
-  renderEquipmentView();
-  renderSidebar(allEquipment);
-  await loadLogsAndServices();
-}
-
-function renderEquipmentView() {
-  const eq = currentEq;
-  const opHours = eq.counters?.find(c => c.name === 'Radni sati')?.value || 0;
-
-  const overallStatus = eq.controls?.some(c => c.status === 'overdue') ? 'error' :
-                        eq.controls?.some(c => c.status === 'warning') ? 'warning' : 'active';
-  const statusLabel = { active:'STATUS: AKTIVNO', warning:'PROVJERA', error:'! PROVJERITI' }[overallStatus];
-  const statusClass = { active:'status-active', warning:'status-warning', error:'status-error' }[overallStatus];
-
-  document.getElementById('equipmentView').innerHTML = `
-    <div class="card-view">
-      <!-- BREADCRUMB -->
-      <div class="content-header">
-        <div class="breadcrumb">
-          <span>Oprema</span>
-          <span class="bc-sep">/</span>
-          <span class="bc-active">${esc(eq.name)}</span>
-        </div>
-      </div>
-
-      <!-- TOP 3 CARDS -->
-      <div class="top-cards">
-        <!-- CARD 1: Basic Info -->
-        <div class="card">
-          <div class="card-header">
-            <div class="card-title">Osnovne informacije</div>
-            <span style="font-size:11px; color:var(--text-dim);">ID: ${eq.id}</span>
+    <!-- EQUIPMENT LIST -->
+    <div class="eq-list-wrap">
+      ${locGroups.length===0?`<div class="empty-txt" style="margin-top:24px;">Nema opreme za prikaz. Promenite filtere ili dodajte novu opremu.</div>`:''}
+      ${locGroups.map(g=>`
+        <div class="loc-group">
+          <div class="loc-header">
+            <span class="loc-icon">📍</span>
+            <span class="loc-name">${esc(g.locName)}</span>
+            <span class="loc-count">${g.items.length}</span>
           </div>
-          <table class="info-tbl">
-            <tr><td>Proizvođač</td><td>${esc(eq.manufacturer||'N/A')}</td></tr>
-            <tr><td>Model/Naziv</td><td><strong>${esc(eq.name)}</strong></td></tr>
-            <tr><td>Serijski broj</td><td>${esc(eq.serial_number||'N/A')}</td></tr>
-            <tr><td>Asset broj</td><td>${esc(eq.asset_number||'N/A')}</td></tr>
-            <tr><td>Lokacija</td><td><strong>${esc(eq.location||'N/A')}</strong></td></tr>
-            <tr><td>Godina proiz.</td><td>${eq.year||'—'}</td></tr>
-            <tr><td>Tip kompresora</td><td>${esc(eq.compressor_type||'—')}</td></tr>
-            <tr><td>Hlađenje</td><td>${esc(eq.cooling_type||'—')}</td></tr>
-            <tr><td>Snaga motora</td><td>${esc(eq.motor_power||'—')}</td></tr>
-            <tr><td>Max. kapacitet</td><td>${esc(eq.max_capacity||'—')}</td></tr>
-            <tr><td>Prioritetna ploča</td><td><span class="badge-tag badge-${(eq.priority_panel||'a').toLowerCase()}">${eq.priority_panel||'—'}</span></td></tr>
-          </table>
-          <button class="edit-btn" onclick="openEdit()">Izmeni podatke</button>
-        </div>
-
-        <!-- CARD 2: Counters -->
-        <div class="card">
-          <div class="card-header">
-            <div class="card-title">Brojači</div>
-            <span class="status-badge ${statusClass}">${statusLabel}</span>
-          </div>
-          <table class="data-tbl">
-            <thead><tr><th>Brojač</th><th>Vrijednost</th><th></th></tr></thead>
+          <table class="eq-table">
+            <thead><tr>
+              <th>Naziv</th><th>Tip</th><th>Proizvođač</th><th>God.</th>
+              <th>Status</th><th>Servisni nalozi</th>
+            </tr></thead>
             <tbody>
-              ${(eq.counters||[]).map(c => `
-                <tr>
-                  <td style="color:var(--text-sec)">${esc(c.name)}</td>
-                  <td><span class="val-num">${fmt(c.value)}</span> <span style="color:var(--text-dim);font-size:11px;">${c.unit}</span></td>
-                  <td><button class="upd-btn" onclick="openCounter(${c.id}, '${esc(c.name)}', ${c.value}, '${c.unit}')">Unos</button></td>
-                </tr>
-              `).join('')}
+              ${g.items.map(e=>`
+                <tr onclick="goEquipment(${e.id})">
+                  <td><div class="eq-name">${esc(e.name)}</div></td>
+                  <td><span class="eq-type-tag">${esc(e.type_name||'—')}</span></td>
+                  <td><span class="eq-mfr">${esc(e.manufacturer||'—')}</span></td>
+                  <td>${e.year||'—'}</td>
+                  <td>${e.status==='Zastoj'?`<span class="pill pill-off">U zastoju</span>`:`<span class="pill pill-ok">Aktivan</span>`}</td>
+                  <td>${soPills(e)}</td>
+                </tr>`).join('')}
             </tbody>
           </table>
-          <div style="margin-top:10px; font-size:11px; color:var(--text-dim);">Automatsko ažuriranje aktivno</div>
-        </div>
-
-        <!-- CARD 3: Controls -->
-        <div class="card" style="overflow:auto; padding-right:8px;">
-          <div class="card-header">
-            <div class="card-title">Status kontrola</div>
-            ${overallStatus !== 'active' ? `<span class="status-badge ${statusClass}">! PROVJERA</span>` : ''}
-          </div>
-          <table class="data-tbl">
-            <thead><tr><th>Kontrola</th><th>Interval</th><th>Sljed. op.</th><th>Vrij.</th><th></th></tr></thead>
-            <tbody>
-              ${(eq.controls||[]).map(c => `
-                <tr class="${c.status==='overdue'?'row-overdue':c.status==='warning'?'row-warning':''}">
-                  <td class="ctrl-name">${esc(c.name)}</td>
-                  <td class="ctrl-interval">${c.interval_value} ${c.interval_unit}</td>
-                  <td class="ctrl-next ${c.status||'none'}">${c.next_value > 0 ? fmt(c.next_value) : '—'}</td>
-                  <td style="font-size:12px; font-weight:600;">${c.last_value > 0 ? fmt(c.last_value) : '—'}</td>
-                  <td><button class="upd-btn" onclick="openControl(${c.id}, '${esc(c.name)}', ${c.interval_unit==='hrad'?opHours:0})">${c.status==='overdue'?'⚠ Unos':'Unos'}</button></td>
-                </tr>
-              `).join('')}
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <!-- ACTION ROW -->
-      <div class="action-row">
-        <button class="act-btn primary" onclick="openNewService()">+ Novi servisni nalog</button>
-        <div class="spacer"></div>
-        <button class="act-btn" onclick="exportCSV()">⬇ CSV</button>
-        <button class="act-btn" onclick="openDeleteConfirm()">🗑 Ukloni opremu</button>
-      </div>
-
-      <!-- LOWER AREA -->
-      <div class="lower-area">
-        <!-- LOGS -->
-        <div class="pane">
-          <div class="pane-hdr">
-            <span class="pane-title">Dnevnik rada (Istorija)</span>
-            <div style="margin-left:auto; display:flex; gap:6px;">
-              <button class="act-btn" onclick="exportLogsCSV()">CSV</button>
-            </div>
-          </div>
-          <div class="pane-body" id="logList"></div>
-        </div>
-        <!-- SERVICE ORDERS -->
-        <div class="pane">
-          <div class="pane-hdr">
-            <span class="pane-title">Servisni nalozi</span>
-            <div style="margin-left:auto;">
-              <button class="act-btn primary" onclick="openNewService()">+ Novi</button>
-            </div>
-          </div>
-          <div class="pane-body" id="serviceList"></div>
-        </div>
-      </div>
+        </div>`).join('')}
     </div>
-  `;
+  </div>`;
 }
 
-async function loadLogsAndServices() {
-  const [lr, sr] = await Promise.all([
-    fetch(`/api/equipment/${currentEq.id}/logs`).then(r => r.json()),
-    fetch(`/api/equipment/${currentEq.id}/service-orders`).then(r => r.json()),
-  ]);
-  currentLogs = lr;
-  currentServices = sr;
-  renderLogs();
-  renderServices();
+function soPills(e){
+  let h='';
+  if(e.so_open>0)   h+=`<span class="pill pill-open" style="margin-right:3px">${e.so_open} Otvoren</span>`;
+  if(e.so_inprog>0) h+=`<span class="pill pill-inprog" style="margin-right:3px">${e.so_inprog} U obradi</span>`;
+  if(e.so_closed>0) h+=`<span class="pill pill-closed" style="margin-right:3px">${e.so_closed} Zatvoren</span>`;
+  if(!h) h=`<span style="color:var(--dim);font-size:11px;">—</span>`;
+  return h;
 }
 
-function renderLogs() {
-  const el = document.getElementById('logList');
-  if (!el) return;
-  if (!currentLogs.length) { el.innerHTML = '<div style="padding:20px; color:var(--text-dim); text-align:center; font-size:12px;">Nema zapisa</div>'; return; }
-  el.innerHTML = `
-    <table class="list-tbl">
-      <thead><tr><th>Datum/Vrijeme</th><th>Rad. sati</th><th>Ime</th><th>Tip</th><th>Akcija</th><th>Vrijednost</th><th>Status</th></tr></thead>
-      <tbody>
-        ${currentLogs.map(l => `
-          <tr>
-            <td class="ts">${fmtDate(l.created_at)}</td>
-            <td style="font-weight:600;">${fmt(l.operating_hours)}</td>
-            <td>${esc(l.operator_name||'—')}</td>
-            <td><span class="type-tag ${tagClass(l.action_type)}">${esc(l.action_type)}</span></td>
-            <td>${esc(l.action_name)}</td>
-            <td style="font-weight:600;">${esc(l.value||'—')}</td>
-            <td class="${l.confirmation==='OK'?'conf-ok':'conf-nok'}">${l.confirmation||'—'}</td>
-          </tr>
-        `).join('')}
-      </tbody>
-    </table>`;
-}
-
-function renderServices() {
-  const el = document.getElementById('serviceList');
-  if (!el) return;
-  if (!currentServices.length) { el.innerHTML = '<div style="padding:20px; color:var(--text-dim); text-align:center; font-size:12px;">Nema servisnih naloga</div>'; return; }
-  el.innerHTML = `
-    <table class="list-tbl">
-      <thead><tr><th>Datum</th><th>Br. naloga</th><th>Sati</th><th>Napomena</th><th>Status</th><th>Tehničar</th></tr></thead>
-      <tbody>
-        ${currentServices.map(s => `
-          <tr class="srv-row" onclick="openEditService(${s.id})">
-            <td class="ts">${s.date||'—'}</td>
-            <td class="order-num">${esc(s.order_number)}</td>
-            <td style="font-weight:600;">${fmt(s.operating_hours)}</td>
-            <td style="max-width:150px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${esc(s.service_note||'—')}</td>
-            <td><span class="status-pill ${pillClass(s.status)}">${esc(s.status)}</span></td>
-            <td>${esc(s.technician||'—')}</td>
-          </tr>
-        `).join('')}
-      </tbody>
-    </table>`;
-}
-
-// ─── COUNTER DIALOG ──────────────────────────────────────────────────────────
-let pendingCounterId = null;
-function openCounter(id, name, current, unit) {
-  pendingCounterId = id;
-  document.getElementById('dlgCounterTitle').textContent = `Ažuriranje: ${name}`;
-  document.getElementById('dlgCounterInfo').textContent = `Unesite novu vrijednost za "${name}". ${unit === 'h' ? '' : 'Vrijednost mora biti veća od trenutne.'}`;
-  document.getElementById('dlgCounterCurrent').value = `${fmt(current)} ${unit}`;
-  document.getElementById('dlgCounterValue').value = '';
-  document.getElementById('dlgCounterOp').value = '';
-  openDialog('dlgCounter');
-  document.getElementById('dlgCounterValue').focus();
-}
-
-async function submitCounter() {
-  const val = parseFloat(document.getElementById('dlgCounterValue').value);
-  const op = document.getElementById('dlgCounterOp').value.trim();
-  if (isNaN(val)) return showToast('Unesite valjanu vrijednost', 'error');
-  if (!op) return showToast('Unesite ime operatera', 'error');
-  await fetch(`/api/equipment/${currentEq.id}/counters/${pendingCounterId}`, {
-    method:'PUT', headers:{'Content-Type':'application/json'},
-    body: JSON.stringify({ value: val, operator_name: op })
-  });
-  closeDialog('dlgCounter');
-  showToast('Brojač ažuriran ✓', 'success');
-  await refreshAll();
-}
-
-// ─── CONTROL DIALOG ──────────────────────────────────────────────────────────
-let pendingControlId = null;
-function openControl(id, name, suggestedValue) {
-  pendingControlId = id;
-  document.getElementById('dlgControlTitle').textContent = `Kontrola: ${name}`;
-  document.getElementById('dlgCtrlOp').value = '';
-  document.getElementById('dlgCtrlValue').value = suggestedValue || '';
-  document.getElementById('dlgCtrlNote').value = '';
-  openDialog('dlgControl');
-}
-
-function submitControl(confirmation) {
-  const val = document.getElementById('dlgCtrlValue').value;
-  const op = document.getElementById('dlgCtrlOp').value.trim();
-  const note = document.getElementById('dlgCtrlNote').value.trim();
-  if (!op) return showToast('Unesite ime operatera', 'error');
-
-  pendingControl = { controlId: pendingControlId, value: val, opName: op, note };
-
-  if (confirmation === 'NOK') {
-    closeDialog('dlgControl');
-    document.getElementById('dlgNOKReason').value = note;
-    openDialog('dlgNOK');
-  } else {
-    closeDialog('dlgControl');
-    doSubmitControl('OK', note);
-  }
-}
-
-async function submitNOK() {
-  const reason = document.getElementById('dlgNOKReason').value.trim();
-  closeDialog('dlgNOK');
-  await doSubmitControl('NOK', reason);
-}
-
-async function doSubmitControl(confirmation, notes) {
-  const { controlId, value, opName } = pendingControl;
-  const res = await fetch(`/api/equipment/${currentEq.id}/controls/${controlId}`, {
-    method:'PUT', headers:{'Content-Type':'application/json'},
-    body: JSON.stringify({ value, operator_name: opName, confirmation, notes })
-  });
-  const data = await res.json();
-  if (confirmation === 'NOK' && data.order_number) {
-    showToast(`NOK – servisni nalog ${data.order_number} kreiran`, 'error');
-  } else {
-    showToast('Kontrola zabilježena ✓', 'success');
-  }
-  pendingControl = null;
-  await refreshAll();
-}
-
-// ─── EDIT DIALOG ─────────────────────────────────────────────────────────────
-function openEdit() {
-  const eq = currentEq;
-  document.getElementById('editName').value = eq.name||'';
-  document.getElementById('editManufacturer').value = eq.manufacturer||'';
-  document.getElementById('editSerial').value = eq.serial_number||'';
-  document.getElementById('editAsset').value = eq.asset_number||'';
-  document.getElementById('editLocation').value = eq.location||'';
-  document.getElementById('editYear').value = eq.year||'';
-  document.getElementById('editCtype').value = eq.compressor_type||'';
-  document.getElementById('editCooling').value = eq.cooling_type||'';
-  document.getElementById('editPower').value = eq.motor_power||'';
-  document.getElementById('editMaxStage').value = eq.max_stage||'';
-  document.getElementById('editMaxCap').value = eq.max_capacity||'';
-  document.getElementById('editMinP').value = eq.min_inlet_pressure||'';
-  document.getElementById('editMaxP').value = eq.max_inlet_pressure||'';
-  document.getElementById('editPanel').value = eq.priority_panel||'';
-  document.getElementById('editNotes').value = eq.notes||'';
-  document.getElementById('editOperator').value = '';
-  document.getElementById('editPIN').value = '';
-  openDialog('dlgEdit');
-}
-
-async function submitEdit() {
-  const op = document.getElementById('editOperator').value.trim();
-  const pin = document.getElementById('editPIN').value.trim();
-  if (!op) return showToast('Unesite ime operatera', 'error');
-  if (!pin) return showToast('Unesite PIN', 'error');
-  const pinRes = await fetch('/api/verify-pin', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ pin }) });
-  const { valid } = await pinRes.json();
-  if (!valid) return showToast('Pogrešan PIN kod', 'error');
-
-  await fetch(`/api/equipment/${currentEq.id}`, {
-    method:'PUT', headers:{'Content-Type':'application/json'},
-    body: JSON.stringify({
-      name: document.getElementById('editName').value,
-      manufacturer: document.getElementById('editManufacturer').value,
-      serial_number: document.getElementById('editSerial').value,
-      asset_number: document.getElementById('editAsset').value,
-      location: document.getElementById('editLocation').value,
-      year: document.getElementById('editYear').value,
-      compressor_type: document.getElementById('editCtype').value,
-      cooling_type: document.getElementById('editCooling').value,
-      motor_power: document.getElementById('editPower').value,
-      max_stage: document.getElementById('editMaxStage').value,
-      max_capacity: document.getElementById('editMaxCap').value,
-      min_inlet_pressure: document.getElementById('editMinP').value,
-      max_inlet_pressure: document.getElementById('editMaxP').value,
-      priority_panel: document.getElementById('editPanel').value,
-      notes: document.getElementById('editNotes').value,
-      operator_name: op
-    })
-  });
-  closeDialog('dlgEdit');
-  showToast('Podaci ažurirani ✓', 'success');
-  await refreshAll();
-  await loadSidebar();
-}
-
-// ─── ADD EQUIPMENT ────────────────────────────────────────────────────────────
-function openAddEquipment() {
-  ['addName','addManufacturer','addSerial','addAsset','addLocation','addYear','addCtype','addCooling','addPower','addPanel'].forEach(id => document.getElementById(id).value='');
-  openDialog('dlgAddEq');
-}
-
-async function submitAddEquipment() {
-  const name = document.getElementById('addName').value.trim();
-  if (!name) return showToast('Naziv opreme je obavezan', 'error');
-  const res = await fetch('/api/equipment', {
-    method:'POST', headers:{'Content-Type':'application/json'},
-    body: JSON.stringify({
-      name,
-      manufacturer: document.getElementById('addManufacturer').value,
-      serial_number: document.getElementById('addSerial').value,
-      asset_number: document.getElementById('addAsset').value,
-      location: document.getElementById('addLocation').value,
-      year: document.getElementById('addYear').value,
-      compressor_type: document.getElementById('addCtype').value,
-      cooling_type: document.getElementById('addCooling').value,
-      motor_power: document.getElementById('addPower').value,
-      priority_panel: document.getElementById('addPanel').value,
-    })
-  });
-  const data = await res.json();
-  closeDialog('dlgAddEq');
-  showToast('Kompresor dodan ✓', 'success');
-  await loadSidebar();
-  selectEquipment(data.id);
-}
-
-// ─── SERVICE ORDERS ───────────────────────────────────────────────────────────
-function openNewService() {
-  editingServiceId = null;
-  document.getElementById('dlgServiceTitle').textContent = '📋 Novi servisni nalog';
-  document.getElementById('srvDate').value = new Date().toISOString().split('T')[0];
-  document.getElementById('srvOrderNum').value = 'AUTO';
-  document.getElementById('srvOperator').value = '';
-  document.getElementById('srvHours').value = currentEq?.counters?.find(c=>c.name==='Radni sati')?.value || '';
-  document.getElementById('srvNote').value = '';
-  document.getElementById('srvTech').value = '';
-  document.getElementById('srvStatus').value = 'Otvoren';
-  document.getElementById('srvResolution').value = '';
-  openDialog('dlgService');
-}
-
-function openEditService(id) {
-  const srv = currentServices.find(s => s.id === id);
-  if (!srv) return;
-  editingServiceId = id;
-  document.getElementById('dlgServiceTitle').textContent = `📋 Uredi nalog – ${srv.order_number}`;
-  document.getElementById('srvDate').value = srv.date||'';
-  document.getElementById('srvOrderNum').value = srv.order_number;
-  document.getElementById('srvOperator').value = srv.operator_name||'';
-  document.getElementById('srvHours').value = srv.operating_hours||'';
-  document.getElementById('srvNote').value = srv.service_note||'';
-  document.getElementById('srvTech').value = srv.technician||'';
-  document.getElementById('srvStatus').value = srv.status||'Otvoren';
-  document.getElementById('srvResolution').value = srv.resolution||'';
-  openDialog('dlgService');
-}
-
-async function submitService() {
-  const body = {
-    date: document.getElementById('srvDate').value,
-    operator_name: document.getElementById('srvOperator').value,
-    operating_hours: document.getElementById('srvHours').value,
-    service_note: document.getElementById('srvNote').value,
-    technician: document.getElementById('srvTech').value,
-    status: document.getElementById('srvStatus').value,
-    resolution: document.getElementById('srvResolution').value,
+function computeStats(eqs){
+  return {
+    total: eqs.length,
+    active: eqs.filter(e=>e.status==='Aktivan').length,
+    standby: eqs.filter(e=>e.status==='Zastoj').length,
+    soOpen:  eqs.reduce((s,e)=>s+(e.so_open||0),0),
+    soInprog:eqs.reduce((s,e)=>s+(e.so_inprog||0),0),
+    soClosed:eqs.reduce((s,e)=>s+(e.so_closed||0),0),
   };
-  if (editingServiceId) {
-    await fetch(`/api/equipment/${currentEq.id}/service-orders/${editingServiceId}`, {
-      method:'PUT', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body)
-    });
-    showToast('Nalog ažuriran ✓', 'success');
+}
+
+function groupByLoc(eqs){
+  const map={};
+  eqs.forEach(e=>{
+    const k=e.location_name||'Bez lokacije';
+    if(!map[k]) map[k]={locName:k,items:[]};
+    map[k].items.push(e);
+  });
+  return Object.values(map).sort((a,b)=>a.locName.localeCompare(b.locName,'sr'));
+}
+
+async function setFilterType(v){ S.filterType=v; await loadEquipment(); renderDashboard(); renderSidebar(); }
+async function setFilterLoc(v){  S.filterLoc=v;  await loadEquipment(); renderDashboard(); renderSidebar(); }
+async function resetFilters(){   S.filterType=''; S.filterLoc=''; await loadEquipment(); renderDashboard(); renderSidebar(); }
+
+// ─── EQUIPMENT DETAIL ─────────────────────────────────────────────────────────
+async function loadAndRenderEquipment(id){
+  const [eq, logs, srvs] = await Promise.all([
+    api('GET',`/api/equipment/${id}`),
+    api('GET',`/api/equipment/${id}/logs`),
+    api('GET',`/api/equipment/${id}/service-orders`),
+  ]);
+  if(!eq)return;
+  S.detail=eq; S.logs=logs||[]; S.services=srvs||[];
+  renderEquipmentDetail();
+}
+
+function renderEquipmentDetail(){
+  const eq = S.detail;
+  if(!eq)return;
+  const opH = eq.counters?.find(c=>c.name==='Radni sati')?.value||0;
+  const overallStatus = eq.controls?.some(c=>c.status==='kasni')?'bad':
+                        eq.controls?.some(c=>c.status==='uskoro')?'warn':'ok';
+  const statusLbl={ok:'Ispravno',warn:'Proveriti uskoro',bad:'Kasni servis!'}[overallStatus];
+  const statusCls={ok:'pill-ok',warn:'pill-warn',bad:'pill-bad'}[overallStatus];
+
+  document.getElementById('content').innerHTML=`
+  <div class="eq-view">
+    <!-- BREADCRUMB -->
+    <div class="bc-bar">
+      <div class="bc">
+        <span style="cursor:pointer;color:var(--acc)" onclick="goDashboard()">Pregled opreme</span>
+        <span class="sep">›</span>
+        <span>${esc(eq.location_name||'—')}</span>
+        <span class="sep">›</span>
+        <span>${esc(eq.type_name||'—')}</span>
+        <span class="sep">›</span>
+        <span class="cur">${esc(eq.name)}</span>
+      </div>
+      <div class="bc-actions">
+        <span class="pill ${statusCls}">${statusLbl}</span>
+        ${can.admin()?`<button class="tb-btn danger" onclick="deleteEquipment(${eq.id})">🗑 Obriši</button>`:''}
+      </div>
+    </div>
+
+    <!-- TOP 3 PANELS -->
+    <div class="top-panels">
+      <!-- Panel 1: Basic Info -->
+      <div class="panel">
+        <div class="panel-title">Osnovne informacije <span style="font-size:10px;color:var(--dim)">ID: ${eq.id}</span></div>
+        <table class="info-tbl">
+          <tr><td>Naziv</td><td><strong>${esc(eq.name)}</strong></td></tr>
+          <tr><td>Tip opreme</td><td>${esc(eq.type_name||'—')}</td></tr>
+          <tr><td>Lokacija</td><td><strong>${esc(eq.location_name||'—')}</strong></td></tr>
+          <tr><td>Proizvođač</td><td>${esc(eq.manufacturer||'N/A')}</td></tr>
+          <tr><td>Serijski broj</td><td>${esc(eq.serial_number||'N/A')}</td></tr>
+          <tr><td>Asset broj</td><td>${esc(eq.asset_number||'N/A')}</td></tr>
+          <tr><td>Godina proiz.</td><td>${eq.year||'—'}</td></tr>
+          <tr><td>Tip kompresora</td><td>${esc(eq.compressor_type||'—')}</td></tr>
+          <tr><td>Hlađenje</td><td>${esc(eq.cooling_type||'—')}</td></tr>
+          <tr><td>Snaga motora</td><td>${esc(eq.motor_power||'—')}</td></tr>
+          <tr><td>Max. kapacitet</td><td>${esc(eq.max_capacity||'—')}</td></tr>
+          <tr><td>Status</td><td>${eq.status==='Zastoj'?`<span class="pill pill-off">U zastoju</span>`:`<span class="pill pill-ok">Aktivan</span>`}</td></tr>
+        </table>
+        ${can.manage()?`<button class="panel-btn" onclick="openEdit()" style="margin-top:10px">✏ Izmeni podatke</button>`:''}
+      </div>
+
+      <!-- Panel 2: Counters -->
+      <div class="panel">
+        <div class="panel-title">Brojači <span class="pill ${statusCls}" style="font-size:9px">${statusLbl}</span></div>
+        <table class="d-tbl">
+          <thead><tr><th>Brojač</th><th>Vrednost</th><th></th></tr></thead>
+          <tbody>
+            ${(eq.counters||[]).map(c=>`
+              <tr>
+                <td style="color:var(--sec)">${esc(c.name)}</td>
+                <td><span class="val-big">${fmt(c.value)}</span> <span style="color:var(--dim);font-size:10px">${c.unit}</span></td>
+                <td><button class="upd" onclick="openCounter(${c.id},'${esc(c.name)}',${c.value},'${c.unit}')" ${!can.write()?'disabled':''}>Unos</button></td>
+              </tr>`).join('')}
+          </tbody>
+        </table>
+        <div style="margin-top:10px;font-size:10px;color:var(--dim)">Poslednje ažuriranje: automatski</div>
+      </div>
+
+      <!-- Panel 3: Controls -->
+      <div class="panel">
+        <div class="panel-title">Status kontrola</div>
+        <table class="d-tbl" style="font-size:10.5px">
+          <thead><tr><th>Kontrola</th><th>Interval</th><th>Sledeća</th><th>Vrednost</th><th></th></tr></thead>
+          <tbody>
+            ${(eq.controls||[]).map(c=>`
+              <tr class="${c.status==='kasni'?'row-kasni':c.status==='uskoro'?'row-uskoro':''}">
+                <td style="color:var(--sec)">${esc(c.name)}</td>
+                <td style="color:var(--dim);white-space:nowrap">${c.interval_value} ${c.interval_unit}</td>
+                <td class="ctrl-next ${c.status||'none'}">${c.next_value>0?fmt(c.next_value):'—'}</td>
+                <td style="font-weight:600">${c.last_value>0?fmt(c.last_value):'—'}</td>
+                <td><button class="upd" style="${c.status==='kasni'?'border-color:var(--red);color:var(--red)':''}" onclick="openCtrl(${c.id},'${esc(c.name)}',${opH})" ${!can.write()?'disabled':''}>${c.status==='kasni'?'⚠ Unos':'Unos'}</button></td>
+              </tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- LOWER PANELS -->
+    <div class="lower-panels">
+      <!-- Logs -->
+      <div class="lpanel">
+        <div class="lp-hdr">
+          <span class="lp-title">Dnevnik rada</span>
+          <div class="lp-actions">
+            <button class="lp-btn" onclick="exportLogsCSV()">CSV</button>
+            <button class="lp-btn" onclick="openBigLogs()">⛶ Proširi</button>
+          </div>
+        </div>
+        <div class="lp-body" id="logsPane">${renderLogsTable(S.logs,5)}</div>
+      </div>
+      <!-- Service Orders -->
+      <div class="lpanel">
+        <div class="lp-hdr">
+          <span class="lp-title">Servisni nalozi</span>
+          <div class="lp-actions">
+            ${can.createSrv()?`<button class="lp-btn acc" onclick="openNewSrv()">+ Novi nalog</button>`:''}
+            <button class="lp-btn" onclick="openBigSrv()">⛶ Proširi</button>
+          </div>
+        </div>
+        <div class="lp-body" id="srvsPane">${renderSrvsTable(S.services,5)}</div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderLogsTable(logs, previewLimit){
+  const shown = previewLimit ? logs.slice(0,previewLimit) : logs;
+  if(!shown.length) return '<div class="empty-txt">Nema zapisa</div>';
+  return `<table class="mini-tbl">
+    <thead><tr><th>Datum/Vreme</th><th>Radni sati</th><th>Operater</th><th>Tip</th><th>Akcija</th><th>Vrednost</th><th>Status</th></tr></thead>
+    <tbody>
+      ${shown.map(l=>`<tr>
+        <td class="ts">${fmtDate(l.created_at)}</td>
+        <td style="font-weight:600">${fmt(l.operating_hours)}</td>
+        <td>${esc(l.operator_name||'—')}</td>
+        <td><span class="tag ${tagCls(l.action_type)}">${esc(l.action_type||'—')}</span></td>
+        <td>${esc(l.action_name||'—')}</td>
+        <td style="font-weight:600">${esc(l.value||'—')}</td>
+        <td class="${l.confirmation==='OK'?'conf-ok':'conf-nok'}">${l.confirmation||'—'}</td>
+      </tr>`).join('')}
+    </tbody>
+  </table>${previewLimit&&logs.length>previewLimit?`<div style="padding:6px 8px;font-size:10px;color:var(--sec);border-top:1px solid var(--border)">Prikazano ${shown.length} od ${logs.length}. Kliknite ⛶ za kompletan prikaz.</div>`:''}`;
+}
+
+function renderSrvsTable(srvs, previewLimit){
+  const shown = previewLimit ? srvs.slice(0,previewLimit) : srvs;
+  if(!shown.length) return '<div class="empty-txt">Nema servisnih naloga</div>';
+  return `<table class="mini-tbl">
+    <thead><tr><th>Datum</th><th>Broj naloga</th><th>Sati</th><th>Opis</th><th>Status</th><th>Tehničar</th></tr></thead>
+    <tbody>
+      ${shown.map(s=>`<tr onclick="${can.editSrv()?`openEditSrv(${s.id})`:'void(0)'}" style="${can.editSrv()?'cursor:pointer':''}">
+        <td class="ts">${s.date||'—'}</td>
+        <td class="srv-num">${esc(s.order_number)}</td>
+        <td style="font-weight:600">${fmt(s.operating_hours)}</td>
+        <td style="max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(s.service_note||'—')}</td>
+        <td><span class="pill ${pillCls(s.status)}">${esc(s.status)}</span></td>
+        <td>${esc(s.technician||'—')}</td>
+      </tr>`).join('')}
+    </tbody>
+  </table>${previewLimit&&srvs.length>previewLimit?`<div style="padding:6px 8px;font-size:10px;color:var(--sec);border-top:1px solid var(--border)">Prikazano ${shown.length} od ${srvs.length}. Kliknite ⛶ za kompletan prikaz.</div>`:''}`;
+}
+
+// ─── EXPANDED MODALS ──────────────────────────────────────────────────────────
+function openBigLogs(){
+  document.getElementById('bigLogsTitle').textContent=`Dnevnik rada – ${S.detail?.name||''}`;
+  renderBigLogs();
+  document.getElementById('bigLogs').classList.add('open');
+}
+function openBigSrv(){
+  document.getElementById('bigSrvTitle').textContent=`Servisni nalozi – ${S.detail?.name||''}`;
+  renderBigSrv();
+  document.getElementById('bigSrv').classList.add('open');
+}
+function closeBig(id){ document.getElementById(id).classList.remove('open'); }
+
+function renderBigLogs(){
+  const f=S.logSort.f, asc=S.logSort.asc;
+  const sorted=[...S.logs].sort((a,b)=>{
+    let va=a[f],vb=b[f];
+    if(typeof va==='number') return asc?va-vb:vb-va;
+    return asc?(va||'').localeCompare(vb||'','sr'):(vb||'').localeCompare(va||'','sr');
+  });
+  const cols=[
+    {k:'created_at',l:'Datum/Vreme'},{k:'operating_hours',l:'Radni sati'},
+    {k:'operator_name',l:'Operater'},{k:'action_type',l:'Tip'},
+    {k:'action_name',l:'Akcija'},{k:'value',l:'Vrednost'},
+    {k:'next_value',l:'Sledeća op.'},{k:'confirmation',l:'Status'},{k:'notes',l:'Napomena'}
+  ];
+  document.getElementById('bigLogsBody').innerHTML=
+    `<table class="mini-tbl" style="font-size:11px">
+      <thead><tr>${cols.map(c=>`<th class="sort-th ${f===c.k?(asc?'asc':'desc'):''}" onclick="sortLogs('${c.k}')">${c.l}</th>`).join('')}</tr></thead>
+      <tbody>${sorted.map(l=>`<tr>
+        <td class="ts">${fmtDate(l.created_at)}</td>
+        <td style="font-weight:600">${fmt(l.operating_hours)}</td>
+        <td>${esc(l.operator_name||'—')}</td>
+        <td><span class="tag ${tagCls(l.action_type)}">${esc(l.action_type||'—')}</span></td>
+        <td>${esc(l.action_name||'—')}</td>
+        <td style="font-weight:600">${esc(l.value||'—')}</td>
+        <td>${esc(l.next_value||'—')}</td>
+        <td class="${l.confirmation==='OK'?'conf-ok':'conf-nok'}">${l.confirmation||'—'}</td>
+        <td style="max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(l.notes||'—')}</td>
+      </tr>`).join('')}</tbody>
+    </table>`;
+}
+
+function renderBigSrv(){
+  const f=S.srvSort.f, asc=S.srvSort.asc;
+  const sorted=[...S.services].sort((a,b)=>{
+    let va=a[f],vb=b[f];
+    if(typeof va==='number') return asc?va-vb:vb-va;
+    return asc?(va||'').localeCompare(vb||'','sr'):(vb||'').localeCompare(va||'','sr');
+  });
+  const cols=[
+    {k:'date',l:'Datum'},{k:'order_number',l:'Broj naloga'},
+    {k:'operator_name',l:'Operater'},{k:'operating_hours',l:'Radni sati'},
+    {k:'service_note',l:'Opis'},{k:'status',l:'Status'},
+    {k:'technician',l:'Tehničar'},{k:'resolution',l:'Rešenje'},{k:'completion_date',l:'Završetak'}
+  ];
+  document.getElementById('bigSrvBody').innerHTML=
+    `<table class="mini-tbl" style="font-size:11px">
+      <thead><tr>${cols.map(c=>`<th class="sort-th ${f===c.k?(asc?'asc':'desc'):''}" onclick="sortSrv('${c.k}')">${c.l}</th>`).join('')}</tr></thead>
+      <tbody>${sorted.map(s=>`<tr onclick="${can.editSrv()?`openEditSrv(${s.id})`:'void(0)'}" style="${can.editSrv()?'cursor:pointer':''}">
+        <td class="ts">${s.date||'—'}</td>
+        <td class="srv-num">${esc(s.order_number)}</td>
+        <td>${esc(s.operator_name||'—')}</td>
+        <td style="font-weight:600">${fmt(s.operating_hours)}</td>
+        <td style="max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(s.service_note||'—')}</td>
+        <td><span class="pill ${pillCls(s.status)}">${esc(s.status)}</span></td>
+        <td>${esc(s.technician||'—')}</td>
+        <td>${esc(s.resolution||'—')}</td>
+        <td class="ts">${s.completion_date||'—'}</td>
+      </tr>`).join('')}</tbody>
+    </table>`;
+}
+
+function sortLogs(f){ if(S.logSort.f===f) S.logSort.asc=!S.logSort.asc; else {S.logSort.f=f;S.logSort.asc=true;} renderBigLogs(); }
+function sortSrv(f){  if(S.srvSort.f===f) S.srvSort.asc=!S.srvSort.asc; else {S.srvSort.f=f;S.srvSort.asc=true;} renderBigSrv(); }
+
+// ─── COUNTER DIALOG ───────────────────────────────────────────────────────────
+function openCounter(id,name,cur,unit){
+  S.pendingCntId=id;
+  document.getElementById('dlgCntTitle').textContent='Ažuriranje: '+name;
+  document.getElementById('dlgCntInfo').textContent=`Unesite novu vrednost za "${name}". Jedinica: ${unit}.`;
+  document.getElementById('dlgCntCur').value=`${fmt(cur)} ${unit}`;
+  document.getElementById('dlgCntVal').value='';
+  openDlg('dlgCounter');
+  setTimeout(()=>document.getElementById('dlgCntVal').focus(),100);
+}
+async function submitCounter(){
+  const v=parseFloat(document.getElementById('dlgCntVal').value);
+  if(isNaN(v)) return showToast('Unesite valjanu vrednost','err');
+  const r=await api('PUT',`/api/equipment/${S.equipId}/counters/${S.pendingCntId}`,{value:v});
+  if(!r)return;
+  closeDlg('dlgCounter');
+  showToast('Brojač ažuriran','ok');
+  await refreshDetail();
+}
+
+// ─── CONTROL DIALOG ───────────────────────────────────────────────────────────
+function openCtrl(id,name,opH){
+  S.pendingCtrlId=id;
+  document.getElementById('dlgCtrlTitle').textContent='Kontrola: '+name;
+  document.getElementById('dlgCtrlVal').value=opH||'';
+  document.getElementById('dlgCtrlNote').value='';
+  openDlg('dlgCtrl');
+}
+function submitCtrl(conf){
+  const v=document.getElementById('dlgCtrlVal').value;
+  const n=document.getElementById('dlgCtrlNote').value.trim();
+  S.pendingCtrl={controlId:S.pendingCtrlId,value:v,note:n};
+  if(conf==='NOK'){
+    closeDlg('dlgCtrl');
+    document.getElementById('dlgNOKReason').value=n;
+    openDlg('dlgNOK');
   } else {
-    const res = await fetch(`/api/equipment/${currentEq.id}/service-orders`, {
-      method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body)
-    });
-    const data = await res.json();
-    showToast(`Servisni nalog ${data.order_number} kreiran ✓`, 'success');
+    closeDlg('dlgCtrl');
+    doSubmitCtrl('OK',n);
   }
-  closeDialog('dlgService');
-  await loadLogsAndServices();
+}
+async function submitNOK(){
+  const reason=document.getElementById('dlgNOKReason').value.trim();
+  closeDlg('dlgNOK');
+  await doSubmitCtrl('NOK',reason);
+}
+async function doSubmitCtrl(conf,notes){
+  const {controlId,value}=S.pendingCtrl;
+  const r=await api('PUT',`/api/equipment/${S.equipId}/controls/${controlId}`,{value,confirmation:conf,notes});
+  if(!r)return;
+  if(conf==='NOK'&&r.order_number) showToast(`NOK – kreiran nalog ${r.order_number}`,'err');
+  else showToast('Kontrola zabeležena','ok');
+  S.pendingCtrl=null;
+  await refreshDetail();
 }
 
-// ─── DELETE EQUIPMENT ────────────────────────────────────────────────────────
-async function openDeleteConfirm() {
-  if (!confirm(`Obrisati "${currentEq.name}"? Ovo ne može biti poništeno.`)) return;
-  await fetch(`/api/equipment/${currentEq.id}`, { method:'DELETE' });
-  currentEq = null;
-  document.getElementById('equipmentView').style.display = 'none';
-  document.getElementById('emptyState').style.display = '';
-  showToast('Oprema uklonjena', 'error');
-  await loadSidebar();
+// ─── EDIT EQUIPMENT ───────────────────────────────────────────────────────────
+function openEdit(){
+  const e=S.detail;
+  // Fill type/loc selects
+  document.getElementById('eType').innerHTML=`<option value="">—</option>`+S.types.map(t=>`<option value="${t.id}" ${e.type_id==t.id?'selected':''}>${esc(t.name)}</option>`).join('');
+  document.getElementById('eLoc').innerHTML=`<option value="">—</option>`+S.locs.map(l=>`<option value="${l.id}" ${e.loc_id==l.id?'selected':''}>${esc(l.name)}</option>`).join('');
+  document.getElementById('eN').value=e.name||'';
+  document.getElementById('eMfr').value=e.manufacturer||'';
+  document.getElementById('eSer').value=e.serial_number||'';
+  document.getElementById('eAsset').value=e.asset_number||'';
+  document.getElementById('eYear').value=e.year||'';
+  document.getElementById('eCtype').value=e.compressor_type||'';
+  document.getElementById('eCool').value=e.cooling_type||'';
+  document.getElementById('ePow').value=e.motor_power||'';
+  document.getElementById('eStg').value=e.max_stage||'';
+  document.getElementById('eCap').value=e.max_capacity||'';
+  document.getElementById('eMinP').value=e.min_inlet_pressure||'';
+  document.getElementById('eMaxP').value=e.max_inlet_pressure||'';
+  document.getElementById('ePanel').value=e.priority_panel||'';
+  document.getElementById('eStatus').value=e.status||'Aktivan';
+  document.getElementById('eNotes').value=e.notes||'';
+  openDlg('dlgEdit');
+}
+async function submitEdit(){
+  const n=document.getElementById('eN').value.trim();
+  if(!n) return showToast('Naziv je obavezan','err');
+  const body={
+    name:n, manufacturer:document.getElementById('eMfr').value,
+    equipment_type_id:document.getElementById('eType').value||null,
+    location_id:document.getElementById('eLoc').value||null,
+    serial_number:document.getElementById('eSer').value,
+    asset_number:document.getElementById('eAsset').value,
+    year:document.getElementById('eYear').value,
+    compressor_type:document.getElementById('eCtype').value,
+    cooling_type:document.getElementById('eCool').value,
+    motor_power:document.getElementById('ePow').value,
+    max_stage:document.getElementById('eStg').value,
+    max_capacity:document.getElementById('eCap').value,
+    min_inlet_pressure:document.getElementById('eMinP').value,
+    max_inlet_pressure:document.getElementById('eMaxP').value,
+    priority_panel:document.getElementById('ePanel').value,
+    status:document.getElementById('eStatus').value,
+    notes:document.getElementById('eNotes').value,
+  };
+  const r=await api('PUT',`/api/equipment/${S.equipId}`,body);
+  if(!r)return;
+  closeDlg('dlgEdit');
+  showToast('Podaci sačuvani','ok');
+  await refreshDetail();
+  await loadEquipment(); renderSidebar();
 }
 
-// ─── REFRESH ─────────────────────────────────────────────────────────────────
-async function refreshAll() {
-  const res = await fetch(`/api/equipment/${currentEq.id}`);
-  currentEq = await res.json();
-  renderEquipmentView();
-  await loadLogsAndServices();
+// ─── ADD EQUIPMENT ─────────────────────────────────────────────────────────────
+function openAddEq(){
+  document.getElementById('aType').innerHTML=`<option value="">—</option>`+S.types.map(t=>`<option value="${t.id}">${esc(t.name)}</option>`).join('');
+  document.getElementById('aLoc').innerHTML=`<option value="">—</option>`+S.locs.map(l=>`<option value="${l.id}">${esc(l.name)}</option>`).join('');
+  ['aN','aMfr','aSer','aAsset','aYear'].forEach(id=>document.getElementById(id).value='');
+  openDlg('dlgAddEq');
+}
+async function submitAddEq(){
+  const n=document.getElementById('aN').value.trim();
+  if(!n) return showToast('Naziv je obavezan','err');
+  const r=await api('POST','/api/equipment',{
+    name:n, manufacturer:document.getElementById('aMfr').value,
+    equipment_type_id:document.getElementById('aType').value||null,
+    location_id:document.getElementById('aLoc').value||null,
+    serial_number:document.getElementById('aSer').value,
+    asset_number:document.getElementById('aAsset').value,
+    year:document.getElementById('aYear').value,
+  });
+  if(!r)return;
+  closeDlg('dlgAddEq');
+  showToast('Oprema dodana','ok');
+  await loadEquipment(); renderSidebar(); renderDashboard();
 }
 
-// ─── CSV EXPORT ──────────────────────────────────────────────────────────────
-function exportCSV() {
-  if (!currentLogs.length) return showToast('Nema podataka za izvoz', 'error');
-  const header = ['Datum/Vrijeme','Rad.sati','Operater','Tip','Akcija','Vrijednost','Slj.operacija','Status','Napomena'];
-  const rows = currentLogs.map(l => [
-    fmtDate(l.created_at), l.operating_hours, l.operator_name, l.action_type,
-    l.action_name, l.value, l.next_value, l.confirmation, l.notes
-  ].map(v => `"${(v||'').toString().replace(/"/g,'""')}"`));
-  const csv = [header, ...rows].map(r => r.join(',')).join('\n');
-  downloadCSV(csv, `evidencija_${currentEq?.name||'export'}_${new Date().toISOString().split('T')[0]}.csv`);
+// ─── SERVICE ORDER DIALOGS ────────────────────────────────────────────────────
+function openNewSrv(){
+  S.editSrvId=null;
+  document.getElementById('dlgSrvTitle').textContent='+ Novi servisni nalog';
+  document.getElementById('sDate').value=new Date().toISOString().split('T')[0];
+  document.getElementById('sNum').value='AUTO';
+  document.getElementById('sOp').value=S.user?.full_name||'';
+  const opH=S.detail?.counters?.find(c=>c.name==='Radni sati')?.value||0;
+  document.getElementById('sHrs').value=opH;
+  document.getElementById('sNote').value='';
+  document.getElementById('sTech').value='';
+  document.getElementById('sStat').value='Otvoren';
+  document.getElementById('sRes').value='';
+  document.getElementById('sCompField').style.display='none';
+  openDlg('dlgSrv');
+  document.getElementById('sStat').onchange=toggleSrvComp;
 }
-function exportLogsCSV() { exportCSV(); }
-
-function downloadCSV(csv, filename) {
-  const blob = new Blob(['\uFEFF'+csv], { type:'text/csv;charset=utf-8;' });
-  const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
-  a.download = filename; a.click();
+function openEditSrv(id){
+  const s=S.services.find(x=>x.id===id);
+  if(!s)return;
+  S.editSrvId=id;
+  document.getElementById('dlgSrvTitle').textContent='Izmena naloga – '+s.order_number;
+  document.getElementById('sDate').value=s.date||'';
+  document.getElementById('sNum').value=s.order_number;
+  document.getElementById('sOp').value=s.operator_name||'';
+  document.getElementById('sHrs').value=s.operating_hours||'';
+  document.getElementById('sNote').value=s.service_note||'';
+  document.getElementById('sTech').value=s.technician||'';
+  document.getElementById('sStat').value=s.status||'Otvoren';
+  document.getElementById('sRes').value=s.resolution||'';
+  document.getElementById('sComp').value=s.completion_date||'';
+  document.getElementById('sCompField').style.display=s.status==='Zatvoren'?'flex':'none';
+  openDlg('dlgSrv');
+  document.getElementById('sStat').onchange=toggleSrvComp;
+}
+function toggleSrvComp(){
+  document.getElementById('sCompField').style.display=document.getElementById('sStat').value==='Zatvoren'?'flex':'none';
+}
+async function submitSrv(){
+  const note=document.getElementById('sNote').value.trim();
+  if(!note) return showToast('Unesite opis servisa','err');
+  const body={
+    date:document.getElementById('sDate').value,
+    operating_hours:document.getElementById('sHrs').value,
+    service_note:note,
+    technician:document.getElementById('sTech').value,
+    status:document.getElementById('sStat').value,
+    resolution:document.getElementById('sRes').value,
+    completion_date:document.getElementById('sComp').value||null,
+  };
+  let r;
+  if(S.editSrvId) r=await api('PUT',`/api/equipment/${S.equipId}/service-orders/${S.editSrvId}`,body);
+  else r=await api('POST',`/api/equipment/${S.equipId}/service-orders`,body);
+  if(!r)return;
+  closeDlg('dlgSrv');
+  const msg=S.editSrvId?'Nalog ažuriran':'Servisni nalog kreiran';
+  showToast(msg+(r.order_number?' – '+r.order_number:''),'ok');
+  await refreshDetail();
 }
 
-// ─── DIALOG UTILS ────────────────────────────────────────────────────────────
-function openDialog(id) { document.getElementById(id).classList.add('open'); }
-function closeDialog(id) { document.getElementById(id).classList.remove('open'); }
+// ─── DELETE EQUIPMENT ─────────────────────────────────────────────────────────
+async function deleteEquipment(id){
+  if(!confirm(`Obrisati "${S.detail?.name}"? Ova akcija se ne može poništiti.`))return;
+  const r=await api('DELETE',`/api/equipment/${id}`);
+  if(!r)return;
+  S.equipId=null; S.detail=null;
+  showToast('Oprema obrisana','ok');
+  await loadEquipment(); renderSidebar(); renderDashboard();
+}
 
-// Close overlay on background click
-document.querySelectorAll('.overlay').forEach(o => {
-  o.addEventListener('click', e => { if (e.target === o) o.classList.remove('open'); });
+// ─── REFRESH ──────────────────────────────────────────────────────────────────
+async function refreshDetail(){
+  const [eq,logs,srvs]=await Promise.all([
+    api('GET',`/api/equipment/${S.equipId}`),
+    api('GET',`/api/equipment/${S.equipId}/logs`),
+    api('GET',`/api/equipment/${S.equipId}/service-orders`),
+  ]);
+  if(eq) S.detail=eq;
+  if(logs) S.logs=logs;
+  if(srvs) S.services=srvs;
+  renderEquipmentDetail();
+  // Refresh logs/srv in expanded modal if open
+  if(document.getElementById('bigLogs').classList.contains('open')) renderBigLogs();
+  if(document.getElementById('bigSrv').classList.contains('open')) renderBigSrv();
+  // Refresh equipment list stats
+  await loadEquipment(); renderSidebar();
+}
+
+// ─── ADMIN PANEL ──────────────────────────────────────────────────────────────
+async function renderAdmin(){
+  if(S.adminTab==='users' && !S.users.length){
+    const r=await api('GET','/api/users');
+    if(r) S.users=r;
+  }
+  const roleNames={admin:'Administrator',menadzer:'Menadžer',operater:'Operater',gost:'Gost'};
+
+  document.getElementById('content').innerHTML=`
+  <div class="admin-view">
+    <div class="bc-bar">
+      <div class="bc">
+        <span style="cursor:pointer;color:var(--acc)" onclick="goDashboard()">Pregled opreme</span>
+        <span class="sep">›</span>
+        <span class="cur">Admin panel</span>
+      </div>
+    </div>
+    <div class="admin-tabs">
+      <div class="a-tab ${S.adminTab==='users'?'active':''}" onclick="switchAdminTab('users')">👤 Korisnici</div>
+      <div class="a-tab ${S.adminTab==='locations'?'active':''}" onclick="switchAdminTab('locations')">📍 Lokacije</div>
+      <div class="a-tab ${S.adminTab==='types'?'active':''}" onclick="switchAdminTab('types')">🔧 Tipovi opreme</div>
+    </div>
+    <div class="admin-body" id="adminBody">
+      ${S.adminTab==='users' ? renderAdminUsers(roleNames) : ''}
+      ${S.adminTab==='locations' ? renderAdminLocations() : ''}
+      ${S.adminTab==='types' ? renderAdminTypes() : ''}
+    </div>
+  </div>`;
+}
+
+function renderAdminUsers(roleNames){
+  const rn=roleNames||{admin:'Administrator',menadzer:'Menadžer',operater:'Operater',gost:'Gost'};
+  return `<div class="admin-section">
+    <div class="admin-sec-hdr">
+      <h3>Upravljanje korisnicima</h3>
+      <button class="ra-btn acc" onclick="openAddUser()">+ Dodaj korisnika</button>
+    </div>
+    <table class="admin-tbl">
+      <thead><tr><th>Kor. ime</th><th>Puno ime</th><th>Uloga</th><th>Status</th><th>Kreiran</th><th>Akcije</th></tr></thead>
+      <tbody>
+        ${S.users.map(u=>`<tr>
+          <td><strong>${esc(u.username)}</strong></td>
+          <td>${esc(u.full_name)}</td>
+          <td><span class="role-badge rb-${u.role}">${rn[u.role]||u.role}</span></td>
+          <td>${u.active?`<span class="pill pill-ok">Aktivan</span>`:`<span class="pill pill-off">Neaktivan</span>`}</td>
+          <td class="ts">${(u.created_at||'').substring(0,10)}</td>
+          <td><div class="row-actions">
+            <button class="ra-btn" onclick="openEditUser(${u.id})">✏ Izmeni</button>
+            ${u.id!==S.user?.id?`<button class="ra-btn danger" onclick="deleteUser(${u.id},'${esc(u.full_name)}')">🗑</button>`:''}
+          </div></td>
+        </tr>`).join('')}
+      </tbody>
+    </table>
+  </div>`;
+}
+
+function renderAdminLocations(){
+  return `<div class="admin-section">
+    <div class="admin-sec-hdr">
+      <h3>Lokacije</h3>
+      <button class="ra-btn acc" onclick="openAddLoc()">+ Dodaj lokaciju</button>
+    </div>
+    <table class="admin-tbl">
+      <thead><tr><th>Naziv</th><th>Akcije</th></tr></thead>
+      <tbody>
+        ${S.locs.map(l=>`<tr>
+          <td><strong>${esc(l.name)}</strong></td>
+          <td><div class="row-actions">
+            <button class="ra-btn danger" onclick="deleteLoc(${l.id},'${esc(l.name)}')">🗑 Obriši</button>
+          </div></td>
+        </tr>`).join('')}
+      </tbody>
+    </table>
+  </div>`;
+}
+
+function renderAdminTypes(){
+  return `<div class="admin-section">
+    <div class="admin-sec-hdr">
+      <h3>Tipovi opreme</h3>
+      <button class="ra-btn acc" onclick="openAddType()">+ Dodaj tip</button>
+    </div>
+    <table class="admin-tbl">
+      <thead><tr><th>Naziv</th><th>Akcije</th></tr></thead>
+      <tbody>
+        ${S.types.map(t=>`<tr>
+          <td><strong>${esc(t.name)}</strong></td>
+          <td><div class="row-actions">
+            <button class="ra-btn danger" onclick="deleteType(${t.id},'${esc(t.name)}')">🗑 Obriši</button>
+          </div></td>
+        </tr>`).join('')}
+      </tbody>
+    </table>
+  </div>`;
+}
+
+async function switchAdminTab(tab){
+  S.adminTab=tab;
+  if(tab==='users'){
+    const r=await api('GET','/api/users'); if(r) S.users=r;
+  }
+  renderAdmin();
+}
+
+// Admin: Users
+function openAddUser(){
+  S.editUserId=null;
+  document.getElementById('dlgUserTitle').textContent='Dodaj korisnika';
+  ['uUsername','uFullName','uPass'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('uRole').value='operater';
+  document.getElementById('uUsername').removeAttribute('readonly');
+  openDlg('dlgAddUser');
+}
+function openEditUser(id){
+  const u=S.users.find(x=>x.id===id); if(!u)return;
+  S.editUserId=id;
+  document.getElementById('dlgUserTitle').textContent='Izmena korisnika';
+  openDlg('dlgEditUser');
+  document.getElementById('euUsername').value=u.username;
+  document.getElementById('euFullName').value=u.full_name;
+  document.getElementById('euRole').value=u.role;
+  document.getElementById('euPass').value='';
+  document.getElementById('euActive').value=String(u.active);
+}
+async function submitAddUser(){
+  const body={
+    username:document.getElementById('uUsername').value.trim(),
+    full_name:document.getElementById('uFullName').value.trim(),
+    role:document.getElementById('uRole').value,
+    password:document.getElementById('uPass').value,
+  };
+  if(!body.username||!body.full_name||!body.password) return showToast('Popunite sva polja','err');
+  if(body.password.length<4) return showToast('Lozinka mora imati min. 4 karaktera','err');
+  const r=await api('POST','/api/users',body);
+  if(!r)return;
+  closeDlg('dlgAddUser');
+  showToast('Korisnik dodan','ok');
+  const u=await api('GET','/api/users'); if(u) S.users=u;
+  renderAdmin();
+}
+async function submitEditUser(){
+  const body={
+    full_name:document.getElementById('euFullName').value.trim(),
+    role:document.getElementById('euRole').value,
+    active:parseInt(document.getElementById('euActive').value),
+    password:document.getElementById('euPass').value||undefined,
+  };
+  if(!body.full_name) return showToast('Unesite puno ime','err');
+  const r=await api('PUT',`/api/users/${S.editUserId}`,body);
+  if(!r)return;
+  closeDlg('dlgEditUser');
+  showToast('Korisnik ažuriran','ok');
+  const u=await api('GET','/api/users'); if(u) S.users=u;
+  renderAdmin();
+}
+async function deleteUser(id,name){
+  if(!confirm(`Obrisati korisnika "${name}"?`))return;
+  const r=await api('DELETE',`/api/users/${id}`);
+  if(!r)return;
+  showToast('Korisnik obrisan','ok');
+  const u=await api('GET','/api/users'); if(u) S.users=u;
+  renderAdmin();
+}
+
+// Admin: Locations
+function openAddLoc(){
+  S.addItemMode='location';
+  document.getElementById('dlgAddItemTitle').textContent='Dodaj lokaciju';
+  document.getElementById('dlgAddItemLbl').textContent='Naziv lokacije *';
+  document.getElementById('dlgAddItemVal').value='';
+  openDlg('dlgAddItem');
+}
+async function deleteLoc(id,name){
+  if(!confirm(`Obrisati lokaciju "${name}"?`))return;
+  const r=await api('DELETE',`/api/locations/${id}`);
+  if(!r)return;
+  showToast('Lokacija obrisana','ok');
+  await loadRefData(); renderAdmin();
+}
+
+// Admin: Types
+function openAddType(){
+  S.addItemMode='type';
+  document.getElementById('dlgAddItemTitle').textContent='Dodaj tip opreme';
+  document.getElementById('dlgAddItemLbl').textContent='Naziv tipa *';
+  document.getElementById('dlgAddItemVal').value='';
+  openDlg('dlgAddItem');
+}
+async function deleteType(id,name){
+  if(!confirm(`Obrisati tip "${name}"?`))return;
+  const r=await api('DELETE',`/api/types/${id}`);
+  if(!r)return;
+  showToast('Tip obrisan','ok');
+  await loadRefData(); renderAdmin();
+}
+
+async function submitAddItem(){
+  const v=document.getElementById('dlgAddItemVal').value.trim();
+  if(!v) return showToast('Unesite naziv','err');
+  const url=S.addItemMode==='location'?'/api/locations':'/api/types';
+  const r=await api('POST',url,{name:v});
+  if(!r)return;
+  closeDlg('dlgAddItem');
+  showToast('Stavka dodana','ok');
+  await loadRefData(); renderAdmin();
+}
+
+// ─── CSV EXPORT ───────────────────────────────────────────────────────────────
+function exportLogsCSV(){
+  if(!S.logs.length) return showToast('Nema podataka za izvoz','err');
+  const h=['Datum/Vreme','Radni sati','Operater','Tip','Akcija','Vrednost','Sledeća op.','Status','Napomena'];
+  const rows=S.logs.map(l=>[
+    fmtDate(l.created_at),l.operating_hours,l.operator_name,l.action_type,
+    l.action_name,l.value,l.next_value,l.confirmation,l.notes
+  ]);
+  dlCSV([h,...rows],`dnevnik_${S.detail?.name||'export'}_${today()}.csv`);
+}
+function exportSrvCSV(){
+  if(!S.services.length) return showToast('Nema podataka za izvoz','err');
+  const h=['Datum','Broj naloga','Operater','Radni sati','Opis','Status','Tehničar','Rešenje','Datum završetka'];
+  const rows=S.services.map(s=>[
+    s.date,s.order_number,s.operator_name,s.operating_hours,
+    s.service_note,s.status,s.technician,s.resolution,s.completion_date
+  ]);
+  dlCSV([h,...rows],`servisi_${S.detail?.name||'export'}_${today()}.csv`);
+}
+function dlCSV(rows,fn){
+  const csv=rows.map(r=>r.map(v=>`"${(v||'').toString().replace(/"/g,'""')}"`).join(',')).join('\n');
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8;'}));
+  a.download=fn; a.click();
+}
+function today(){ return new Date().toISOString().split('T')[0]; }
+
+// ─── DIALOG UTILS ─────────────────────────────────────────────────────────────
+function openDlg(id){ document.getElementById(id).classList.add('open'); }
+function closeDlg(id){ document.getElementById(id).classList.remove('open'); }
+
+document.querySelectorAll('.overlay').forEach(o=>{
+  o.addEventListener('click',e=>{ if(e.target===o) o.classList.remove('open'); });
+});
+document.querySelectorAll('.big-overlay').forEach(o=>{
+  o.addEventListener('click',e=>{ if(e.target===o) o.classList.remove('open'); });
 });
 
-// ─── HELPERS ─────────────────────────────────────────────────────────────────
-function esc(s) { return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
-function fmt(n) {
-  const num = parseFloat(n);
-  if (isNaN(num)) return n;
-  return num >= 1000 ? num.toLocaleString('hr-HR') : String(num);
+// ─── HELPERS ──────────────────────────────────────────────────────────────────
+function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function fmt(n){
+  const num=parseFloat(n);
+  if(isNaN(num)) return String(n||'0');
+  return num>=1000?num.toLocaleString('sr-Latn-RS'):String(num);
 }
-function fmtDate(s) { if (!s) return '—'; return s.substring(0,16).replace('T',' '); }
-function tagClass(type) {
-  if (!type) return '';
-  if (type === 'Kontrola') return 'tag-ctrl';
-  if (type === 'Brojač') return 'tag-counter';
+function fmtDate(s){ return s?s.substring(0,16).replace('T',' '):'—'; }
+function tagCls(t){
+  if(!t)return'';
+  if(t==='Kontrola') return 'tag-ctrl';
+  if(t==='Brojač')   return 'tag-cnt';
   return 'tag-basic';
 }
-function pillClass(status) {
-  if (!status) return 'pill-open';
-  if (status === 'Zatvoren') return 'pill-closed';
-  if (status === 'U obradi') return 'pill-inprog';
+function pillCls(s){
+  if(!s) return 'pill-open';
+  if(s==='Zatvoren') return 'pill-closed';
+  if(s==='U obradi') return 'pill-inprog';
   return 'pill-open';
 }
-
-function showToast(msg, type='') {
-  const t = document.getElementById('toast');
-  t.textContent = msg;
-  t.className = 'toast show' + (type ? ' '+type : '');
-  clearTimeout(t._timer);
-  t._timer = setTimeout(() => t.className='toast', 3000);
+function showToast(msg, type=''){
+  const t=document.getElementById('toast');
+  t.textContent=msg;
+  t.className='toast show'+(type?' '+type:'');
+  clearTimeout(t._t);
+  t._t=setTimeout(()=>t.className='toast',3500);
 }
 
-// ─── START ────────────────────────────────────────────────────────────────────
-init();
+// ─── AUTO-START ───────────────────────────────────────────────────────────────
+window.addEventListener('DOMContentLoaded', async ()=>{
+  if(S.token && S.user){
+    // Try to resume session
+    try {
+      const r=await fetch('/api/version',{headers:{'Authorization':'Bearer '+S.token}});
+      if(r.status===401){ S.token=null; S.user=null; localStorage.removeItem('ems_token'); localStorage.removeItem('ems_user'); return; }
+      await startApp();
+    } catch(e){ /* server not available */ }
+  }
+});
 </script>
 </body>
 </html>

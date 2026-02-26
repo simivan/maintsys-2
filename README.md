@@ -1,94 +1,121 @@
-# EMS – Evidencija Kompresora
+# EMS – Evidencija opreme v2.0
 
-Funkcionalna web aplikacija za vođenje evidencije o kompresorima i opremi.
+Kompletna web aplikacija za evidenciju tehničke opreme sa login sistemom,
+role-based pristupom i interaktivnim dashboard-om.
 
-## Tehnologije
-- **Backend**: Node.js + Express
-- **Baza podataka**: SQLite (automatski se kreira, nema instalacije potrebno)
-- **Frontend**: Vanilla HTML/CSS/JS (bez build procesa)
-
-## Pokretanje
-
-### 1. Preduvjeti
-- Node.js 18+ instaliran (https://nodejs.org)
-
-### 2. Instalacija
+## Brzo pokretanje
 
 ```bash
-# Raspakirajte arhivu, uđite u folder
-cd compressor-app
-
-# Instalirajte zavisnosti (samo jednom)
+# 1. Instalirajte zavisnosti (jednom)
 npm install
-```
 
-### 3. Start
-
-```bash
+# 2. Pokrenite aplikaciju
 npm start
+
+# 3. Otvorite browser
+# http://localhost:3000
 ```
 
-Aplikacija je dostupna na: **http://localhost:3000**
+## Testni nalozi
 
----
+| Korisnik   | Lozinka       | Uloga         |
+|------------|---------------|---------------|
+| admin      | admin123      | Administrator |
+| menadzer   | menadzer123   | Menadžer      |
+| operater   | operater123   | Operater      |
+| gost       | gost123       | Gost          |
+
+## Prava pristupa
+
+### Gost
+- Pregled svih podataka (oprema, dnevnik, servisni nalozi)
+- Nema pravo menjanja ičega
+
+### Operater
+- Sve što i Gost, plus:
+- Unos vrednosti brojača (radni sati, energija, itd.)
+- Unos kontrolnih operacija (OK / NOK)
+- Kreiranje servisnih naloga
+
+### Menadžer
+- Sve što i Operater, plus:
+- Izmena osnovnih podataka opreme
+- Izmena i zatvaranje servisnih naloga
+- Promena statusa opreme (Aktivan / Zastoj)
+
+### Administrator
+- Sve što i Menadžer, plus:
+- **Admin panel** (dugme u gornjem baru):
+  - Kreiranje, izmena i brisanje korisnika
+  - Upravljanje lokacijama
+  - Upravljanje tipovima opreme
+- Dodavanje i brisanje opreme
+
+## Tipovi opreme (12 fiksnih)
+1. CNG kompresor
+2. CNG dispanzer
+3. CNG merači
+4. CNG skladište
+5. Rezervoari tehničkih gasova
+6. Pumpe tehničkih gasova
+7. TNG rezervoari
+8. TNG pumpe
+9. Rezervoari tečnih goriva
+10. Dispenzeri
+11. Ostala oprema
+12. Rezervni delovi
+
+## Lokacije (podrazumevane)
+- Beograd Sever
+- Beograd Jug
+- Novi Sad
+- Niš
+- Kragujevac
+
+*Admin može dodavati i brisati lokacije i tipove opreme.*
 
 ## Funkcionalnosti
 
+### Levi sidebar (accordion)
+- Oprema razvrstana po tipu u proširive meniije
+- Pretraga opreme
+- Obojene tačke statusa (zelena=OK, žuta=upozorenje, crvena=kasni servis)
+
+### Dashboard (interaktivni)
+- Filter po tipu opreme i lokaciji
+- 4 kartice: ukupno opreme, status (u funkciji/zastoj), ratio servisnih naloga, broj naloga
+- Dashboard se **automatski ažurira** prema filtriranoj listi
+- Lista opreme grupovana po lokacijama
+
 ### Kartica opreme
-- Prikaz osnovnih informacija (naziv, serijski broj, asset broj, lokacija...)
-- Ažuriranje brojača: radni sati, potrošnja energije, proizvodnja plina, ulazni tlak
-- 13 kontrolnih operacija s automatskim računanjem sljedeće operacije
-- Automatsko isticanje u crveno (kasni) / žuto (uskoro)
-
-### Dijaloški prozori
-- **Izmena podataka** — zahtijeva ime operatera + PIN kod
-- **Unos brojača** — unos nove vrijednosti s logovanjem
-- **Kontrolna operacija** — potvrda OK / NOK
-- **NOK tok** — automatsko kreiranje servisnog naloga
-- **Servisni nalozi** — kreiranje i editovanje naloga
-
-### Dnevnik rada
-- Sve promjene se automatski bilježe
-- Prikaz tipa (Kontrola / Brojač / Osnovno), operatera, vrijednosti i statusa
-- Izvoz u CSV
+- 3 panela: Osnovne informacije | Brojači | Status kontrola
+- Dnevnik rada sa dugmetom za **prošireni prikaz** u novom prozoru
+- Servisni nalozi sa dugmetom za **prošireni prikaz** i dugmetom **Novi nalog**
+- Sortiranje zapisa klikom na zaglavlje kolone (u proširenim prozorima)
+- Isticanje crvenom/žutom bojom za zakasnjele/predstojeće servise
+- NOK tok: automatski kreira servisni nalog
 
 ### Servisni nalozi
 - Automatski broj (SRV00001, SRV00002...)
 - Statusi: Otvoren / U obradi / Zatvoren
-- Klik na nalog otvara editovanje
+- Menadžer i admin mogu editovati i zatvarati naloge
 
----
+### CSV izvoz
+- Dnevnik rada → CSV
+- Servisni nalozi → CSV
 
-## PIN kod
-- Zadani PIN: **5551**
-- Koristi se za izmjenu osnovnih podataka
+## Tehnologije
+- **Backend**: Node.js + Express
+- **Baza podataka**: SQLite (better-sqlite3) – automatski se kreira
+- **Frontend**: Vanilla HTML/CSS/JS (bez build procesa, bez framework-a)
+- **Auth**: Token-based (SHA256 hashing)
 
----
-
-## Struktura projekta
-
+## Struktura fajlova
 ```
-compressor-app/
-├── server.js          ← Express backend + SQLite API
+ems-app/
+├── server.js              ← Express backend + API
 ├── package.json
 ├── public/
-│   └── index.html     ← Cijeli frontend (SPA)
-└── compressors.db     ← Kreira se automatski pri prvom pokretanju
+│   └── index.html         ← Kompletni SPA frontend
+└── ems.db                 ← SQLite baza (kreira se automatski)
 ```
-
-## API Endpointi
-
-| Metoda | URL | Opis |
-|--------|-----|------|
-| GET | /api/equipment | Lista opreme |
-| POST | /api/equipment | Dodaj opremu |
-| GET | /api/equipment/:id | Detalji + brojači + kontrole |
-| PUT | /api/equipment/:id | Ažuriraj osnovne podatke |
-| PUT | /api/equipment/:id/counters/:cid | Ažuriraj brojač |
-| PUT | /api/equipment/:id/controls/:cid | Unos kontrolne operacije |
-| GET | /api/equipment/:id/logs | Dnevnik rada |
-| GET | /api/equipment/:id/service-orders | Servisni nalozi |
-| POST | /api/equipment/:id/service-orders | Novi servisni nalog |
-| PUT | /api/equipment/:id/service-orders/:oid | Uredi servisni nalog |
-| POST | /api/verify-pin | Provjera PIN koda |
-| DELETE | /api/equipment/:id | Ukloni opremu |
